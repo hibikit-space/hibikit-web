@@ -1,0 +1,16 @@
+/* Контейнер на всю сторінку, який центрує свій вміст.
+   body у globals.css — flex-колонка на всю висоту вікна,
+   тож flex: 1 розтягує контейнер на весь вільний простір. */
+.page {
+  flex: 1;
+  display: flex;
+  align-items: center; /* по вертикалі */
+  justify-content: center; /* по горизонталі */
+  padding: 24px;
+}
+
+.title {
+  font-family: "Comic Sans MS", cursive;
+  font-size: 48px;
+  text-align: center;
+}
