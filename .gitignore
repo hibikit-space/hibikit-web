@@ -1,0 +1,39 @@
+# ── Залежності ──
+node_modules/
+.pnpm-store/
+
+# ── Результати збірки Next.js ──
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# ── Секрети й локальні змінні середовища ──
+# Ніколи не комітимо. Приклад змінних (без значень) колись буде в .env.example.
+.env
+.env.*
+!.env.example
+
+# ── Логи ──
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# ── Тести ──
+coverage/
+
+# ── Хостинг ──
+.vercel/
+
+# ── IDE та ОС ──
+.idea/
+.vscode/
+.DS_Store
+
+# ── Claude Code: особисті й службові файли ──
+# Спільні налаштування (.claude/settings.json, .claude/rules/) комітимо,
+# особисті — ні.
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/.cc-writes/
