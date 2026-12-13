@@ -1,0 +1,34 @@
+/* Контейнер на всю сторінку, який центрує свій вміст.
+   body у globals.css — flex-колонка на всю висоту вікна,
+   тож flex: 1 розтягує контейнер на весь вільний простір. */
+.page {
+  flex: 1;
+  display: flex;
+  /* Елементи одне під одним (як Column у Compose). У колонці осі міняються місцями: */
+  flex-direction: column;
+  align-items: center; /* по горизонталі */
+  justify-content: center; /* по вертикалі */
+  gap: 16px;
+  padding: 24px;
+}
+
+.title {
+  font-family: "Comic Sans MS", cursive;
+  font-size: 48px;
+  text-align: center;
+}
+
+/* Список без стандартних маркерів: їхню роль грають котики. */
+.covers {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.coverLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
