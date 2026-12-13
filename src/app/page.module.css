@@ -4,8 +4,11 @@
 .page {
   flex: 1;
   display: flex;
-  align-items: center; /* по вертикалі */
-  justify-content: center; /* по горизонталі */
+  /* Елементи одне під одним (як Column у Compose). У колонці осі міняються місцями: */
+  flex-direction: column;
+  align-items: center; /* по горизонталі */
+  justify-content: center; /* по вертикалі */
+  gap: 16px;
   padding: 24px;
 }
 

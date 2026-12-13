@@ -1,0 +1,36 @@
+/* Мінімум стилів, щоб нічого не злипалося. Справжній дизайн — окремою фічею. */
+
+.page {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.video {
+  width: 100%;
+  aspect-ratio: 16 / 9; /* висота рахується від ширини, як у плеєрі */
+  border: 0;
+}
+
+/* <dl> — список «термін: значення». Grid ставить терміни в ліву колонку, значення в праву. */
+.facts,
+.credits {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+}
+
+.facts dt,
+.credits dt {
+  font-weight: bold;
+}
+
+/* Обгортка рядка не має бути окремою клітинкою сітки: її діти стають клітинками самі. */
+.creditRow {
+  display: contents;
+}
