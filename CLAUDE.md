@@ -72,7 +72,8 @@ Kotlin + Ktor (backend, окремий репозиторій), PostgreSQL, Dock
 - `pnpm build` — продакшн-збірка в `out/` (статичний експорт). Падає на кривих даних.
 - `pnpm test` — тести (Vitest); `pnpm test:watch` — перезапуск при збереженні.
 - `pnpm lint` — ESLint.
-- `pnpm exec tsc --noEmit` — перевірка типів.
+- `pnpm typecheck` — перевірка типів (спершу `next typegen` генерує типи маршрутів
+  на кшталт `PageProps`, без них на свіжому клоні tsc падає).
 
 ## Next.js
 

@@ -10,7 +10,6 @@ export const MEMBERS: readonly Member[] = [
     name: "NataNao",
     iconPath: "/members/natanao.webp",
     status: "active",
-    birthday: { day: 26, month: 2 },
   },
   {
     id: "fc12e864-45c3-440a-b6b4-971cf84e62fd",
@@ -18,7 +17,6 @@ export const MEMBERS: readonly Member[] = [
     name: "Korean tea",
     iconPath: "/members/korean-tea.webp",
     status: "active",
-    birthday: { day: 20, month: 4 },
   },
   {
     id: "39fe0f0d-12a8-4e58-876e-c96bb27673c5",
@@ -26,7 +24,6 @@ export const MEMBERS: readonly Member[] = [
     name: "sovenya",
     iconPath: "/members/sovenya.webp",
     status: "active",
-    birthday: { day: 7, month: 5 },
   },
   {
     id: "ce6cc03d-40d4-4bf6-bef1-de4754e1f8af",
@@ -34,7 +31,6 @@ export const MEMBERS: readonly Member[] = [
     name: "Academicc",
     iconPath: "/members/academicc.webp",
     status: "active",
-    birthday: { day: 18, month: 5 },
   },
   {
     id: "ed9d1d29-c2bc-4c24-a8b6-de2987b2d967",
@@ -56,7 +52,6 @@ export const MEMBERS: readonly Member[] = [
     name: "AriannaFray",
     iconPath: "/members/ariannafray.webp",
     status: "former",
-    birthday: { day: 5, month: 10 },
   },
   {
     id: "a1198a90-1f37-4530-b624-2077b1d6dc83",
@@ -71,6 +66,5 @@ export const MEMBERS: readonly Member[] = [
     name: "Rendallk",
     iconPath: "/members/rendallk.webp",
     status: "active",
-    birthday: { day: 27, month: 7 },
   },
 ];

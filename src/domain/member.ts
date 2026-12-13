@@ -13,5 +13,7 @@ export type Member = {
   readonly iconPath?: string;
   // Зберігаємо, але поки ніде не показуємо.
   readonly status: MemberStatus;
+  // Поле є в моделі, але в публічному репозиторії дат не зберігаємо:
+  // з git-історії їх уже не прибрати. Заповнимо на етапі 2, з бази.
   readonly birthday?: DayMonth;
 };
