@@ -25,9 +25,12 @@
   gap: 4px 16px;
 }
 
-.facts dt,
-.credits dt {
+.facts dt {
   font-weight: bold;
+}
+
+.creditSection h3 {
+  margin-bottom: 4px;
 }
 
 /* Обгортка рядка не має бути окремою клітинкою сітки: її діти стають клітинками самі. */

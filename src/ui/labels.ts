@@ -1,6 +1,6 @@
 import type { CategoryCode } from "@/domain/category";
 import type { MemberStatus } from "@/domain/member";
-import type { RoleCode } from "@/domain/role";
+import type { RoleCode, RoleGroupCode } from "@/domain/role";
 
 export const ROLE_LABELS: Record<RoleCode, string> = {
   translation: "Переклад",
@@ -19,6 +19,13 @@ export const ROLE_LABELS: Record<RoleCode, string> = {
   video: "Відео",
   coverArt: "Обкладинки",
   animation: "Анімація",
+};
+
+export const ROLE_GROUP_LABELS: Record<RoleGroupCode, string> = {
+  text: "Текст",
+  vocals: "Вокал",
+  sound: "Звук",
+  visual: "Візуал",
 };
 
 export const CATEGORY_LABELS: Record<CategoryCode, string> = {

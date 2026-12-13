@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { getAllCovers } from "@/data/repository";
@@ -11,10 +12,12 @@ export default async function Home() {
   return (
     <main className={styles.page}>
       <h1 className={styles.title}>Привіт, HibikiT!</h1>
-      <ul>
+      <ul className={styles.covers}>
         {covers.map((cover) => (
           <li key={cover.id}>
-            <Link href={`/covers/${cover.slug}`}>
+            <Link href={`/covers/${cover.slug}`} className={styles.coverLink}>
+              {/* Котик замість маркера списку. alt="": назва каверу поруч уже є текстом. */}
+              <Image src={cover.catImagePath} alt="" width={48} height={48} />
               {cover.title} — {cover.source}
             </Link>
           </li>

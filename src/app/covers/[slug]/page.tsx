@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { getAllCovers, getCoverBySlug, getMember } from "@/data/repository";
 import type { Cover } from "@/domain/cover";
-import { groupCreditsByRole } from "@/ui/credits";
+import { buildCreditSections, formatRoles } from "@/ui/credits";
 import { formatDate } from "@/ui/format-date";
-import { CATEGORY_LABELS, ROLE_LABELS } from "@/ui/labels";
+import { CATEGORY_LABELS, ROLE_GROUP_LABELS } from "@/ui/labels";
+import { MemberLink } from "@/ui/member-link";
 
 import styles from "./page.module.css";
 
@@ -37,11 +37,16 @@ export default async function CoverPage(props: PageProps<"/covers/[slug]">) {
   // notFound() перериває рендер і показує not-found.tsx (як throw, після нього код не йде).
   if (cover === undefined) notFound();
 
-  // Ролі в потрібному порядку, а замість id — справжні учасники.
-  const roles = await Promise.all(
-    groupCreditsByRole(cover.credits).map(async (group) => ({
-      role: group.role,
-      members: await Promise.all(group.memberIds.map(getMember)),
+  // Секції за групами ролей зі склеєними соло-ролями, а замість id — справжні учасники.
+  const sections = await Promise.all(
+    buildCreditSections(cover.credits).map(async (section) => ({
+      group: section.group,
+      lines: await Promise.all(
+        section.lines.map(async (line) => ({
+          roles: line.roles,
+          members: await Promise.all(line.memberIds.map(getMember)),
+        })),
+      ),
     })),
   );
 
@@ -91,25 +96,27 @@ export default async function CoverPage(props: PageProps<"/covers/[slug]">) {
       </dl>
 
       <h2>Учасники</h2>
-      <dl className={styles.credits}>
-        {/* map над списком — як items() у LazyColumn; key допомагає React відрізняти рядки. */}
-        {roles.map(({ role, members }) => (
-          <div key={role} className={styles.creditRow}>
-            <dt>{ROLE_LABELS[role]}</dt>
-            <dd>
-              {members.map((member, index) => (
-                <span key={member.id}>
-                  {index > 0 && ", "}
-                  {/* prefetch={false}: сторінок учасників ще немає, не смикаємо їх наперед. */}
-                  <Link href={`/members/${member.slug}`} prefetch={false}>
-                    {member.name}
-                  </Link>
-                </span>
-              ))}
-            </dd>
-          </div>
-        ))}
-      </dl>
+      {/* map над списком — як items() у LazyColumn; key допомагає React відрізняти рядки. */}
+      {sections.map(({ group, lines }) => (
+        <section key={group} className={styles.creditSection}>
+          <h3>{ROLE_GROUP_LABELS[group]}</h3>
+          <dl className={styles.credits}>
+            {lines.map(({ roles, members }) => (
+              <div key={roles.join()} className={styles.creditRow}>
+                <dt>{formatRoles(roles)}</dt>
+                <dd>
+                  {members.map((member, index) => (
+                    <span key={member.id}>
+                      {index > 0 && ", "}
+                      <MemberLink member={member} />
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
     </main>
   );
 }

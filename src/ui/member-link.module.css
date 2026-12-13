@@ -1,0 +1,6 @@
+/* Маскот і ім'я в один рядок, по центру по вертикалі (як Row з verticalAlignment у Compose). */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
