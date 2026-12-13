@@ -8,7 +8,8 @@ export type Member = {
   // Частина адреси: /members/<slug>. Лише латиниця, цифри й дефіси.
   readonly slug: string;
   readonly name: string;
-  // Шлях до іконки від кореня сайту, наприклад "/members/example.png".
+  // Шлях до власного маскота від кореня сайту, наприклад "/members/example.webp".
+  // Немає власного — поля немає, і стандартного маскота підставляє UI.
   readonly iconPath?: string;
   // Зберігаємо, але поки ніде не показуємо.
   readonly status: MemberStatus;
