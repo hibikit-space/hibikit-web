@@ -12,8 +12,11 @@
 - **Етап 2:** адмінка з входом для дозволених Google-акаунтів (+ 2FA),
   бекенд на Kotlin + Ktor, GraphQL API, PostgreSQL, синхронізація з YouTube
   за розкладом. Бекенд житиме в окремому репозиторії.
-- Зараз: заготовка Next.js 16 (App Router, код у `src/`), CSS Modules, ESLint.
-  Перша фіча в роботі — [сторінка каверу](docs/features/cover-page.md).
+- Зараз: Next.js 16 (App Router, код у `src/`), CSS Modules, ESLint, Vitest.
+  Зроблено [сторінку каверу](docs/features/cover-page.md) на двох каверах.
+  Далі: ADR про хостинг і деплой.
+- Код за шарами: `src/domain/` (типи), `src/data/` (дані, валідація, репозиторій),
+  `src/ui/` (підписи, хелпери показу, компоненти), `src/app/` (сторінки Next.js).
 
 ## Стек
 
@@ -66,7 +69,8 @@ Kotlin + Ktor (backend, окремий репозиторій), PostgreSQL, Dock
 
 - `pnpm install` — встановити залежності.
 - `pnpm dev` — dev-сервер на http://localhost:3000.
-- `pnpm build` — продакшн-збірка.
+- `pnpm build` — продакшн-збірка в `out/` (статичний експорт). Падає на кривих даних.
+- `pnpm test` — тести (Vitest); `pnpm test:watch` — перезапуск при збереженні.
 - `pnpm lint` — ESLint.
 - `pnpm exec tsc --noEmit` — перевірка типів.
 
