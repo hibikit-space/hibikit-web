@@ -34,6 +34,9 @@ coverage/
 
 # ── Хостинг ──
 .vercel/
+# Локальні файли й секрети wrangler (Cloudflare)
+.wrangler/
+.dev.vars*
 
 # ── IDE та ОС ──
 .idea/
@@ -45,4 +48,4 @@ coverage/
 # особисті — ні.
 CLAUDE.local.md
 .claude/settings.local.json
-.claude/.cc-writes/
+**/.claude/.cc-writes/

@@ -1,0 +1,174 @@
+# Пайплайн: перевіряє код, викладає preview для PR і оновлює основний сайт.
+# Чому саме так — docs/decisions/0005-hosting-cloudflare-workers.md
+#
+# Як читати: подія (on) запускає jobs, кожен job працює на окремій чистій машині,
+# а steps усередині — це команди по черзі. Впала одна — job зупиняється,
+# і jobs, які від нього залежать (needs), не починаються.
+name: CI
+
+on:
+  # Саме pull_request, а не pull_request_target: PR з чужого форку не отримає секретів.
+  pull_request:
+    types: [opened, synchronize, reopened, closed] # synchronize — новий push у гілку PR
+  push:
+    branches: [main]
+
+# Права вбудованого токена GitHub: лише читати код. Кому треба більше — просить у себе.
+permissions:
+  contents: read
+
+# Новий push у PR скасовує попередній запуск для нього: старий результат уже не потрібен.
+# Запуски для main не скасовуємо.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+  # Без рекламного банера: preview читає вивід wrangler як JSON.
+  WRANGLER_HIDE_BANNER: true
+
+jobs:
+  # ── 1. Перевірки й збірка. Токена Cloudflare тут немає навмисно: ──
+  # під час збірки виконується код npm-пакетів.
+  build:
+    name: Check and build
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Чужі готові кроки фіксуємо за хешем коміту. Версія в коментарі — для людей.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Версію pnpm бере з поля packageManager у package.json.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          # Без кешу: він спільний з jobs, що мають токен, тож через нього
+          # шкідливий пакет міг би підкинути їм свій код.
+          package-manager-cache: false
+      # frozen-lockfile: ставимо рівно те, що в pnpm-lock.yaml, інакше помилка.
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      # Передаємо готовий сайт наступному job: машини різні, спільного диска немає.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: out
+          if-no-files-found: error
+          retention-days: 7
+
+  # ── 2а. Preview: окрема адреса для кожного PR ──
+  preview:
+    name: Deploy preview
+    needs: build
+    # PR з форку пропускаємо: секретів у нього немає, тож викласти він нічого не може.
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write # щоб залишити коментар з адресою
+    env:
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: out
+      - name: Deploy to Cloudflare
+        id: deploy
+        # Токен бачить лише цей крок, а не весь job.
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -o pipefail
+          output="$(pnpm exec wrangler preview --name "pr-$PR_NUMBER" --json)"
+          printf '%s\n' "$output"
+          url="$(printf '%s' "$output" | jq -er '.preview.urls[0]')"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Comment preview URL
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PREVIEW_URL: ${{ steps.deploy.outputs.url }}
+        # Оновлюємо один коментар, а не додаємо новий на кожен push.
+        run: |
+          gh pr comment "$PR_NUMBER" --edit-last --create-if-none --body "🐱 Preview: $PREVIEW_URL"
+
+  # ── 2б. Основний сайт: лише з main і лише після кнопки Approve ──
+  deploy:
+    name: Deploy to production
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Кнопку вмикає правило Required reviewers у Settings → Environments → production.
+    # Без цього правила job піде одразу, не чекаючи.
+    environment:
+      name: production
+      url: https://hibikit-web.hibikit.workers.dev
+    # Два деплої одночасно не виконуються, а новіший у черзі витісняє старіший.
+    concurrency:
+      group: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: out
+      - name: Deploy to Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm exec wrangler deploy
+
+  # ── 3. PR закрили або злили: прибираємо його preview ──
+  cleanup:
+    name: Delete preview
+    if: >-
+      github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - name: Delete from Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: pnpm exec wrangler preview delete --name "pr-$PR_NUMBER" --skip-confirmation

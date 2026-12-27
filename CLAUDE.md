@@ -14,7 +14,9 @@
   за розкладом. Бекенд житиме в окремому репозиторії.
 - Зараз: Next.js 16 (App Router, код у `src/`), CSS Modules, ESLint, Vitest.
   Зроблено [сторінку каверу](docs/features/cover-page.md) на двох каверах.
-  Далі: ADR про хостинг і деплой.
+  Хостинг — Cloudflare Workers ([ADR-0005](docs/decisions/0005-hosting-cloudflare-workers.md)).
+- Пайплайн: `.github/workflows/ci.yml`. PR отримує preview, основний сайт оновлюється
+  після злиття в `main` і кнопки Approve. Конфіг Cloudflare — `wrangler.jsonc`.
 - Код за шарами: `src/domain/` (типи), `src/data/` (дані, валідація, репозиторій),
   `src/ui/` (підписи, хелпери показу, компоненти), `src/app/` (сторінки Next.js).
 
