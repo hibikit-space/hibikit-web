@@ -29,3 +29,4 @@ ADR (Architecture Decision Record) — короткий запис одного 
 | 0002 | [Frontend на Next.js, а не на Astro](0002-frontend-nextjs-over-astro.md)          | Прийнято |
 | 0003 | [Backend на Kotlin + Ktor, а не на Python](0003-backend-kotlin-ktor-over-python.md) | Прийнято |
 | 0004 | [Окремі репозиторії, GraphQL-схема як контракт](0004-separate-repos-graphql-contract.md) | Прийнято |
+| 0005 | [Хостинг на Cloudflare Workers, деплой через GitHub Actions](0005-hosting-cloudflare-workers.md) | Прийнято |
