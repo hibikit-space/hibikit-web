@@ -1,0 +1,28 @@
+// Конфіг Cloudflare: що і під якою назвою викладати. Секретів тут немає й бути не може.
+// Чому Cloudflare Workers — docs/decisions/0005-hosting-cloudflare-workers.md
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+
+  // Має збігатися з назвою Worker у панелі: токен деплою дозволяє міняти лише його.
+  "name": "hibikit-web",
+
+  // Версія поведінки платформи. Приблизно як targetSdk: оновлюємо свідомо, а не автоматично.
+  "compatibility_date": "2026-12-17",
+
+  "assets": {
+    // Готовий сайт після `pnpm build`.
+    "directory": "./out",
+    // Для невідомих адрес віддаємо наш 404.html з кодом 404.
+    "not_found_handling": "404-page"
+  },
+
+  // Адреси *.workers.dev: для основного сайту (поки немає домену) і для preview кожного PR.
+  "workers_dev": true,
+  "preview_urls": true,
+
+  // Окремих налаштувань для preview немає, але сам блок обов'язковий.
+  "previews": {},
+
+  // Телеметрію вимкнено, як і в Next.js.
+  "send_metrics": false
+}

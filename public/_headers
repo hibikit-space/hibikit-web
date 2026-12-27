@@ -1,0 +1,5 @@
+# HTTP-заголовки, які Cloudflare додає до файлів сайту. Сам цей файл на сайті не видно.
+# TODO(до публічного запуску): прибрати разом з robots у src/app/layout.tsx.
+# noindex у HTML діє лише на сторінки, а цей заголовок — ще й на картинки.
+/*
+  X-Robots-Tag: noindex, nofollow
