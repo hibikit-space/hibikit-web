@@ -3,8 +3,10 @@ import { join } from "node:path";
 
 import { CATEGORY_CODES } from "@/domain/category";
 import type { Cover } from "@/domain/cover";
+import type { DonationOption } from "@/domain/donation-option";
 import type { Member } from "@/domain/member";
 import { ROLE_ORDER } from "@/domain/role";
+import type { StickerPack } from "@/domain/sticker-pack";
 
 // Перевірки даних, яких не може зробити TypeScript.
 // Типи ловлять форму («тут має бути рядок»), а тут перевіряємо зміст:
@@ -27,11 +29,19 @@ const DAYS_IN_MONTH = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31] as const;
 const ROLE_SET: ReadonlySet<string> = new Set(ROLE_ORDER);
 const CATEGORY_SET: ReadonlySet<string> = new Set(CATEGORY_CODES);
 
+// Усі дані сайту разом. Об'єкт, а не чотири параметри підряд: імена не дають їх переплутати
+// (у TypeScript немає іменованих аргументів, як у Kotlin).
+export type SiteData = {
+  readonly covers: readonly Cover[];
+  readonly members: readonly Member[];
+  readonly stickerPacks: readonly StickerPack[];
+  readonly donationOptions: readonly DonationOption[];
+};
+
 // fileExists — залежність, передана параметром (DI на бідних): у збірці перевіряємо справжні
 // файли в public/, а в тестах підставляємо фейк і не залежимо від картинок на диску.
 export function validateData(
-  covers: readonly Cover[],
-  members: readonly Member[],
+  { covers, members, stickerPacks, donationOptions }: SiteData,
   fileExists: (path: string) => boolean = publicFileExists,
 ): string[] {
   const errors: string[] = [];
@@ -110,6 +120,23 @@ export function validateData(
     for (const pair of findDuplicates(cover.credits.map((c) => `${c.role} ${c.memberId}`))) {
       errors.push(`${where}: той самий учасник двічі на одній ролі (${pair})`);
     }
+  }
+
+  // ─── Стікерпаки й донат ────────────────────────────────────────────────
+  // Форма в них однакова (адреса, назва, картинка), тож і перевірки спільні.
+  const linkCards = [
+    ...stickerPacks.map((pack) => ({ kind: "Стікерпак", ...pack })),
+    ...donationOptions.map((option) => ({ kind: "Донат", ...option })),
+  ];
+
+  for (const url of findDuplicates(linkCards.map((card) => card.url))) {
+    errors.push(`Кілька карток з адресою ${url}`);
+  }
+  for (const { kind, title, url, image } of linkCards) {
+    const where = `${kind} "${title}"`;
+    if (title.trim() === "") errors.push(`${where}: порожня назва (${url})`);
+    if (!isHttpsUrl(url)) errors.push(`${where}: адреса — не https-посилання: ${url}`);
+    if (!fileExists(image.src)) errors.push(`${where}: немає файлу картинки ${image.src}`);
   }
 
   return errors;

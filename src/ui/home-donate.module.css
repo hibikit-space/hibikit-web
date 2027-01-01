@@ -1,11 +1,11 @@
 .donate {
   background: var(--paper);
-  color: var(--on-accent);
+  color: var(--on-paper);
 }
 
 /* На світлому тлі помаранчеву рамку фокуса погано видно. */
 .donate :focus-visible {
-  outline-color: var(--on-accent);
+  outline-color: var(--on-paper);
 }
 
 .cards {
@@ -37,7 +37,7 @@
   object-fit: contain; /* як ContentScale.Fit: уся картинка, без обрізання */
 }
 
-.teamArt {
+.artOnDark {
   background: var(--surface);
 }
 
@@ -54,9 +54,10 @@
 .text p {
   margin-top: 8px;
   font-size: 15px;
+  white-space: pre-line; /* "\n" у тексті стає новим рядком */
 }
 
-.text .call {
+.text .lead {
   font-size: 17px;
   font-weight: 600;
 }
@@ -69,7 +70,7 @@
   margin-top: 14px;
   padding: 0 18px;
   border-radius: 22px;
-  background: var(--on-accent);
+  background: var(--on-paper);
   color: var(--paper-card);
   font-size: 15px;
   font-weight: 600;

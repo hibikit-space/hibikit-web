@@ -1,9 +1,10 @@
 /* ── Те, що видно завжди ── */
 
 .summary {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-wrap: wrap; /* не влазить поруч із заголовком — кнопка йде в новий рядок */
   align-items: center;
+  justify-content: space-between;
   gap: 10px 16px;
   border-radius: 8px;
   cursor: pointer;
@@ -16,8 +17,8 @@
 }
 
 .description {
-  grid-column: 1 / -1;
-  max-width: 720px;
+  flex-basis: 100%; /* завжди з нового рядка */
+  padding-right: max(0px, 100% - 720px); /* рядки не довші за 720px: довші важко читати */
   color: var(--text-muted);
 }
 

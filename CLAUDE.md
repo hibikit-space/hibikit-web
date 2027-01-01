@@ -13,7 +13,8 @@
   бекенд на Kotlin + Ktor, GraphQL API, PostgreSQL, синхронізація з YouTube
   за розкладом. Бекенд житиме в окремому репозиторії.
 - Зараз: Next.js 16 (App Router, код у `src/`), CSS Modules, ESLint, Vitest.
-  Зроблено [сторінку каверу](docs/features/cover-page.md) на двох каверах.
+  Зроблено [сторінку каверу](docs/features/cover-page.md) на двох каверах і верх та низ
+  [головної](docs/features/home-page.md). Далі імпорт каверів, потім полиці.
   Хостинг — Cloudflare Workers ([ADR-0005](docs/decisions/0005-hosting-cloudflare-workers.md)).
 - Пайплайн: `.github/workflows/ci.yml`. PR отримує preview, основний сайт оновлюється
   після злиття в `main` і кнопки Approve. Конфіг Cloudflare — `wrangler.jsonc`.

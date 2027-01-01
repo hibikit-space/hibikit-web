@@ -1,12 +1,4 @@
-export type StickerPack = {
-  // Адреса набору в Telegram.
-  readonly url: string;
-  readonly title: string;
-  // Рядок про авторів, дослівно як його написала команда.
-  readonly credit: string;
-  // Один стікер із набору. Розміри потрібні браузеру, щоб наперед зайняти місце.
-  readonly image: { readonly src: string; readonly width: number; readonly height: number };
-};
+import type { StickerPack } from "@/domain/sticker-pack";
 
 // Порядок тут — порядок на сторінці.
 export const STICKER_PACKS: readonly StickerPack[] = [
@@ -24,7 +16,7 @@ export const STICKER_PACKS: readonly StickerPack[] = [
   },
   {
     url: "https://t.me/addstickers/Hibiki_jam",
-    title: "Hibiki_jam",
+    title: "Hibiki Відлуння",
     credit: "by lichtenray, LiRen, Мольфарів Бриль, finerienn, AriannaFray and Iruu",
     image: { src: "/home/stickers/jam.webp", width: 269, height: 360 },
   },

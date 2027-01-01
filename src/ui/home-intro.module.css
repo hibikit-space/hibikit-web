@@ -1,10 +1,7 @@
 /* Спершу стилі для телефона, а в кінці файлу — що міняється на широкому екрані. */
 
-.banner {
-  line-height: 0; /* прибирає щілину під картинкою */
-}
-
 .bannerImage {
+  display: block; /* без цього під картинкою лишається щілина */
   width: 100%;
   height: auto;
 }
@@ -22,13 +19,14 @@
 /* ── YouTube і TikTok ── */
 
 .channels {
-  display: grid;
-  /* fr — частка вільного місця, як weight у Row: YouTube ширший за TikTok. */
-  grid-template-columns: 1.7fr 1fr;
+  display: flex;
+  flex-wrap: wrap; /* при великому збільшенні TikTok переходить у новий рядок */
   gap: 10px;
 }
 
 .channel {
+  flex: 1 0 auto; /* росте, щоб заповнити рядок, але не стискається менше за вміст */
+  padding: 0 4px;
   min-height: 64px;
   display: flex;
   align-items: center;
@@ -43,6 +41,7 @@
 }
 
 .youtube {
+  flex-grow: 3; /* вільного місця бере втричі більше, як weight у Row */
   background: var(--accent);
   font-size: 25px;
 }
@@ -104,7 +103,7 @@
   }
 
   .channels {
-    grid-template-columns: 1fr;
+    display: grid; /* одна під одною */
   }
 
   .youtube {

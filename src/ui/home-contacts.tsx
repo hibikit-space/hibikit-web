@@ -28,7 +28,7 @@ export function HomeContacts() {
           </span>
           <span>
             <b>TikTok</b>
-            <small>Hibikit&apos;s Creator Profile</small>
+            <small lang="en">Hibikit&apos;s Creator Profile</small>
           </span>
         </a>
         <a href={LINKS.telegram} className={styles.network}>
@@ -59,10 +59,10 @@ export function HomeContacts() {
       <h2>Контакти</h2>
       <div className={styles.people}>
         <p>
-          Телеграм: <a href="https://t.me/sovenya_olesia">sovenya</a>
+          Телеграм: <a href={LINKS.contactTelegram}>sovenya</a>
         </p>
         <p>
-          Пошта: <a href="mailto:hibikit.covers@gmail.com">hibikit.covers@gmail.com</a>
+          Пошта: <a href={LINKS.contactEmail}>hibikit.covers@gmail.com</a>
         </p>
       </div>
 

@@ -1,13 +1,14 @@
 import Image from "next/image";
 
-import { STICKER_PACKS } from "@/data/stickers";
+import type { StickerPack } from "@/domain/sticker-pack";
 
 import { HomeSection } from "./home-section";
 import styles from "./home-stickers.module.css";
+import { OpenDetailsByLink } from "./open-details-by-link";
 
 // <details> — рідний «акордеон» браузера: сам пам'ятає, відкритий він чи ні, і працює
-// з клавіатури. Ні стану, ні JavaScript від нас не треба. <summary> — частина, яку видно завжди.
-export function HomeStickers() {
+// з клавіатури. <summary> — частина, яку видно завжди.
+export function HomeStickers({ packs }: { packs: readonly StickerPack[] }) {
   return (
     <HomeSection>
       {/* suppressHydrationWarning: якщо відкрити сайт одразу з #stickers, браузер розгорне блок
@@ -30,9 +31,10 @@ export function HomeStickers() {
         </summary>
 
         {/* Якір навмисно тут, усередині: коли посилання веде на щось сховане в <details>,
-            браузер сам розгортає блок. Якби id стояв зовні, він лише прокрутив би сторінку. */}
-        <ul id="stickers" className={styles.packs}>
-          {STICKER_PACKS.map((pack) => (
+            браузер сам розгортає блок. Якби id стояв зовні, він лише прокрутив би сторінку.
+            role="list": без маркерів Safari перестає вважати <ul> списком для скрінрідера. */}
+        <ul id="stickers" role="list" className={styles.packs}>
+          {packs.map((pack) => (
             <li key={pack.url}>
               <a href={pack.url} className={styles.pack}>
                 <Image
@@ -48,6 +50,7 @@ export function HomeStickers() {
           ))}
         </ul>
       </details>
+      <OpenDetailsByLink targetId="stickers" />
     </HomeSection>
   );
 }

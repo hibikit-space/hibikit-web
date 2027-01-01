@@ -70,7 +70,7 @@ function Banner() {
   });
   return (
     // Назва команди намальована на банері, тож він і є головним заголовком сторінки.
-    <h1 className={styles.banner}>
+    <h1>
       <picture>
         <source
           media="(min-width: 760px)"
@@ -79,8 +79,10 @@ function Banner() {
           height={desktop.height}
         />
         {/* alt уже всередині mobile, лінтер цього не бачить. */}
+        {/* style={undefined} прибирає прозорий колір, який додає Next: якщо банер
+            не завантажиться, на його місці буде видно alt, тобто назву команди. */}
         {/* eslint-disable-next-line jsx-a11y/alt-text */}
-        <img {...mobile} className={styles.bannerImage} />
+        <img {...mobile} style={undefined} className={styles.bannerImage} />
       </picture>
     </h1>
   );
