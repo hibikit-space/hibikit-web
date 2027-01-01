@@ -21,12 +21,19 @@
 .facts,
 .credits {
   display: grid;
-  grid-template-columns: max-content 1fr;
+  /* Ліва колонка — за вмістом, але не ширша за 45%: довгі ролі переносяться, а не виштовхують ніки.
+     Права — решта; minmax(0, …) дозволяє їй бути вужчою за довге посилання. */
+  grid-template-columns: fit-content(45%) minmax(0, 1fr);
   gap: 4px 16px;
 }
 
 .facts dt {
   font-weight: bold;
+}
+
+/* Адреса оригіналу — одне довге «слово»: дозволяємо переносити його будь-де. */
+.facts dd {
+  overflow-wrap: anywhere;
 }
 
 .creditSection h3 {

@@ -1,4 +1,4 @@
-/* Контейнер на всю сторінку, який центрує свій вміст.
+/* Поки лише для сторінки 404. Контейнер на всю сторінку, який центрує свій вміст.
    body у globals.css — flex-колонка на всю висоту вікна,
    тож flex: 1 розтягує контейнер на весь вільний простір. */
 .page {
@@ -8,20 +8,18 @@
   flex-direction: column;
   align-items: center; /* по горизонталі */
   justify-content: center; /* по вертикалі */
+  text-align: center; /* рядки тексту всередині елементів */
   gap: 16px;
   padding: 24px;
-}
-
-.title {
-  font-family: "Comic Sans MS", cursive;
-  font-size: 48px;
-  text-align: center;
 }
 
 /* Список без стандартних маркерів: їхню роль грають котики. */
 .covers {
   list-style: none;
-  padding: 0;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 16px 28px;
   display: flex;
   flex-direction: column;
   gap: 8px;

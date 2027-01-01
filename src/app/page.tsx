@@ -2,16 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { getAllCovers } from "@/data/repository";
+import { HomeIntro } from "@/ui/home-intro";
 
 import styles from "./page.module.css";
 
-// Тимчасова головна сторінка: привітання і посилання на кавери, щоб не вводити адреси руками.
-// Справжню головну зробимо окремою фічею.
+// Головна. Збираємо блоками, порядок — у docs/features/home-page.md.
 export default async function Home() {
   const covers = await getAllCovers();
   return (
-    <main className={styles.page}>
-      <h1 className={styles.title}>Привіт, HibikiT!</h1>
+    <main>
+      <HomeIntro />
+      {/* Тимчасово, доки немає полиць: посилання на кавери, щоб не вводити адреси руками. */}
       <ul className={styles.covers}>
         {covers.map((cover) => (
           <li key={cover.id}>

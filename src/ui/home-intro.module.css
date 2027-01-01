@@ -1,0 +1,118 @@
+/* Спершу стилі для телефона, а в кінці файлу — що міняється на широкому екрані. */
+
+.banner {
+  line-height: 0; /* прибирає щілину під картинкою */
+}
+
+.bannerImage {
+  width: 100%;
+  height: auto;
+}
+
+.intro {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px 16px 28px;
+  display: grid;
+  gap: 20px;
+}
+
+/* ── YouTube і TikTok ── */
+
+.channels {
+  display: grid;
+  /* fr — частка вільного місця, як weight у Row: YouTube ширший за TikTok. */
+  grid-template-columns: 1.7fr 1fr;
+  gap: 10px;
+}
+
+.channel {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 14px;
+  background: var(--text);
+  color: var(--on-accent);
+  font-family: var(--font-tektur), var(--font-onest), sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.youtube {
+  background: var(--accent);
+  font-size: 25px;
+}
+
+/* ── Текст про команду ── */
+
+.about {
+  display: grid;
+  gap: 12px;
+  max-width: 760px;
+  font-size: 17px;
+}
+
+/* Щоб «k-pop» не розірвало на дефісі. */
+.noWrap {
+  white-space: nowrap;
+}
+
+.textLink {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ── Спокійні кнопки ── */
+
+.links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.links a {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.links a:hover {
+  background: var(--surface);
+}
+
+/* ── Широкий екран: текст ліворуч, канали стовпчиком праворуч ── */
+
+@media (min-width: 760px) {
+  .intro {
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px 48px;
+    align-items: center;
+    padding: 28px;
+  }
+
+  /* У HTML канали стоять першими, щоб на телефоні бути зверху. Тут текст іде перед ними. */
+  .about {
+    order: -1;
+  }
+
+  .channels {
+    grid-template-columns: 1fr;
+  }
+
+  .youtube {
+    min-height: 84px;
+    font-size: 32px;
+  }
+
+  /* Від першої лінії сітки до останньої, тобто на всю ширину. */
+  .links {
+    grid-column: 1 / -1;
+  }
+}

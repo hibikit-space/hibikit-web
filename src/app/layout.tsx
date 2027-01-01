@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+
+import { accentFont, textFont } from "@/ui/fonts";
+
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,7 +17,8 @@ export const metadata: Metadata = {
 // Обгортка для всіх сторінок сайту (як спільна тема/Activity в Android).
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="uk">
+    // Класи шрифтів оголошують CSS-змінні --font-onest і --font-tektur для всього сайту.
+    <html lang="uk" className={`${textFont.variable} ${accentFont.variable}`}>
       <body>{children}</body>
     </html>
   );
