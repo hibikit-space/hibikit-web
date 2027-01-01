@@ -1,0 +1,112 @@
+/* ── Те, що видно завжди ── */
+
+.summary {
+  display: flex;
+  flex-wrap: wrap; /* не влазить поруч із заголовком — кнопка йде в новий рядок */
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  list-style: none; /* ховає стандартний трикутник */
+  /* Натискається весь заголовок, але телефон підсвічував би його прямокутником.
+     Прибираємо це, а натискання показує сама кнопка (:active нижче). */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Те саме для старіших Safari. */
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.description {
+  flex-basis: 100%; /* завжди з нового рядка */
+  padding-right: max(0px, 100% - 720px); /* рядки не довші за 720px: довші важко читати */
+  color: var(--text-muted);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px 0 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 22px;
+  font-weight: 500;
+}
+
+.summary:hover .toggle {
+  background: var(--surface);
+}
+
+.summary:active .toggle {
+  background: var(--border);
+}
+
+.toggle svg {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+/* Браузер сам додає <details> атрибут open. За ним міняємо напис і повертаємо стрілку. */
+.stickers[open] .toggle svg {
+  transform: rotate(180deg);
+}
+
+.stickers[open] .whenClosed,
+.stickers:not([open]) .whenOpen {
+  display: none;
+}
+
+/* ── Набори ── */
+
+.packs {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 14px;
+  margin-top: 24px;
+}
+
+.pack {
+  display: block;
+  text-align: center;
+}
+
+.pack img {
+  display: block;
+  width: 100%;
+  height: 138px;
+  object-fit: contain;
+}
+
+.pack b {
+  display: block;
+  margin-top: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+.pack span {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+@media (min-width: 760px) {
+  .packs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px 28px;
+  }
+
+  .pack img {
+    height: 210px;
+  }
+}

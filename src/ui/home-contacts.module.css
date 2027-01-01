@@ -1,0 +1,97 @@
+.contacts {
+  background: var(--background-deep);
+}
+
+/* ── Соцмережі ── */
+
+.networks {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 36px;
+}
+
+.network {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 84px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--background);
+}
+
+.big,
+.network:hover {
+  background: var(--surface);
+}
+
+.icon {
+  flex: none; /* не стискати, коли підпис довгий */
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #000000;
+  color: #ffffff;
+}
+
+.youtubeIcon {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.network b {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.network small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+/* ── Контакти ── */
+
+.people {
+  display: flex;
+  flex-wrap: wrap; /* не влізло в рядок — переходить на наступний, як FlowRow */
+  gap: 6px 48px;
+  margin-top: 10px;
+}
+
+.people a,
+.attribution a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.people a {
+  display: inline-block;
+  padding: 10px 0; /* більша зона дотику */
+  text-decoration-color: var(--accent);
+}
+
+.attribution {
+  margin-top: 32px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+@media (min-width: 760px) {
+  /* Шість колонок: великі картки займають по три, решта по дві. Виходить 2 + 3. */
+  .networks {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .network {
+    grid-column: span 2;
+  }
+
+  .big {
+    grid-column: span 3;
+  }
+}

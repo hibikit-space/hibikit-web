@@ -2,11 +2,15 @@ import { describe, expect, it } from "vitest";
 
 import type { CategoryCode } from "@/domain/category";
 import type { Cover } from "@/domain/cover";
+import type { DonationOption } from "@/domain/donation-option";
 import type { Member } from "@/domain/member";
 import type { RoleCode } from "@/domain/role";
+import type { StickerPack } from "@/domain/sticker-pack";
 
 import { COVERS } from "./covers";
+import { DONATION_OPTIONS } from "./donations";
 import { MEMBERS } from "./members";
+import { STICKER_PACKS } from "./stickers";
 import { validateData } from "./validate";
 
 // describe / it / expect — як клас тестів, @Test-метод і assertThat у JUnit.
@@ -46,6 +50,20 @@ const exampleCover: Cover = {
   ],
 };
 
+const examplePack: StickerPack = {
+  url: "https://example.com/stickers",
+  title: "Example Pack",
+  credit: "by Учасник А",
+  image: { src: "/home/stickers/example.webp", width: 100, height: 100 },
+};
+
+const exampleDonation: DonationOption = {
+  url: "https://example.com/donate",
+  title: "Example Donation",
+  text: "Текст",
+  image: { src: "/home/donate/example.webp", width: 100, height: 100 },
+};
+
 // Фейк замість перевірки диска: усі файли «існують».
 const allFilesExist = () => true;
 
@@ -54,7 +72,10 @@ function validate(
   members: readonly Member[] = [memberA, memberB],
   fileExists: (path: string) => boolean = allFilesExist,
 ): string[] {
-  return validateData(covers, members, fileExists);
+  return validateData(
+    { covers, members, stickerPacks: [examplePack], donationOptions: [exampleDonation] },
+    fileExists,
+  );
 }
 
 describe("validateData", () => {
@@ -164,6 +185,45 @@ describe("validateData", () => {
     });
   });
 
+  describe("стікерпаки й донат", () => {
+    function validateCards(
+      stickerPacks: readonly StickerPack[],
+      donationOptions: readonly DonationOption[] = [exampleDonation],
+      fileExists: (path: string) => boolean = allFilesExist,
+    ): string[] {
+      return validateData(
+        { covers: [exampleCover], members: [memberA, memberB], stickerPacks, donationOptions },
+        fileExists,
+      );
+    }
+
+    it.each<[string, StickerPack, string]>([
+      ["порожню назву", { ...examplePack, title: " " }, "порожня назва"],
+      ["адресу по http", { ...examplePack, url: "http://example.com" }, "не https-посилання"],
+    ])("не пропускає %s", (_description, brokenPack, expected) => {
+      expect(validateCards([brokenPack])).toEqual([expect.stringContaining(expected)]);
+    });
+
+    it("не пропускає донат з поламаною адресою", () => {
+      expect(validateCards([examplePack], [{ ...exampleDonation, url: "donate" }])).toEqual([
+        expect.stringContaining('Донат "Example Donation": адреса — не https-посилання'),
+      ]);
+    });
+
+    it("не пропускає відсутню картинку", () => {
+      const fileExists = (path: string) => path !== examplePack.image.src;
+      expect(validateCards([examplePack], undefined, fileExists)).toEqual([
+        expect.stringContaining("немає файлу картинки /home/stickers/example.webp"),
+      ]);
+    });
+
+    it("не пропускає дві картки з однаковою адресою", () => {
+      expect(validateCards([examplePack, { ...examplePack, title: "Copy" }])).toEqual([
+        expect.stringContaining("Кілька карток з адресою"),
+      ]);
+    });
+  });
+
   it("збирає всі помилки, а не лише першу", () => {
     const broken: Cover = { ...exampleCover, youtubeId: "short", categories: [], title: "" };
     expect(validate([broken])).toHaveLength(3);
@@ -174,6 +234,13 @@ describe("validateData", () => {
 // Цей тест падає на кривих даних ще до `pnpm build`.
 describe("дані сайту", () => {
   it("не містять помилок", () => {
-    expect(validateData(COVERS, MEMBERS)).toEqual([]);
+    expect(
+      validateData({
+        covers: COVERS,
+        members: MEMBERS,
+        stickerPacks: STICKER_PACKS,
+        donationOptions: DONATION_OPTIONS,
+      }),
+    ).toEqual([]);
   });
 });

@@ -66,7 +66,8 @@ export default async function CoverPage(props: PageProps<"/covers/[slug]">) {
       {/* youtube-nocookie: YouTube не ставить рекламних cookies, поки відвідувач не натисне «відтворити». */}
       <iframe
         className={styles.video}
-        src={`https://www.youtube-nocookie.com/embed/${cover.youtubeId}`}
+        // rel=0: після відео YouTube пропонує лише відео з нашого каналу (зовсім вимкнути не можна).
+        src={`https://www.youtube-nocookie.com/embed/${cover.youtubeId}?rel=0`}
         title={`Відео: ${coverHeading(cover)}`}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowFullScreen

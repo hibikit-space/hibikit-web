@@ -1,34 +1,56 @@
+/* Тема сайту: як Theme.kt у Compose. Компоненти беруть кольори звідси через var(--назва),
+   тож змінити відтінок усюди можна в одному рядку. Спробуй :) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #10252a; /* тло сторінки */
+  --border: #457c86; /* тонкі контури кнопок */
+  --surface: #1c4650; /* тло під курсором, картки */
+  --background-deep: #0b1b1f; /* темніше тло, щоб відділити блок */
+
+  --text: #f8ead5; /* основний текст і світлі кнопки */
+  --text-muted: #b9cbc8; /* другорядний текст */
+
+  --accent: #f6a25a; /* помаранчевий: найважливіше на екрані */
+  --on-accent: #4a1d14; /* текст на помаранчевих і світлих кнопках */
+
+  --paper: #f3cba9; /* персикове тло блоку донату */
+  --paper-card: #fff8ec; /* картки на ньому */
+  --on-paper: #4a1d14; /* текст і кнопки на них */
+
+  /* Розміри, які мають збігатися в усіх блоках, щоб їхні краї стояли рівно. */
+  --content-width: 1180px; /* найбільша ширина вмісту */
+  --page-padding: 16px; /* відступ від краю екрана */
 }
 
-@media (prefers-color-scheme: dark) {
+/* 760px — межа «телефон / широкий екран». У @media змінні не працюють,
+   тому це число повторюється в кожному файлі. */
+@media (min-width: 760px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --page-padding: 28px;
   }
 }
 
 html {
   height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%; /* iPhone: не збільшувати текст самовільно при повороті */
+  text-size-adjust: 100%;
+  color-scheme: dark; /* смуга прокрутки й системні елементи теж темні */
 }
 
 body {
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  color: var(--foreground);
+  color: var(--text);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-onest), system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-tektur), var(--font-onest), sans-serif;
+  line-height: 1.1;
 }
 
 * {
@@ -42,8 +64,16 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
+/* Переходи всередині сторінки ("#donate") прокручуються плавно, щоб було видно, що це та сама сторінка.
+   Кому від руху на екрані зле, вмикає в системі «зменшити рух», і тоді перехід миттєвий. */
+@media (prefers-reduced-motion: no-preference) {
   html {
-    color-scheme: dark;
+    scroll-behavior: smooth;
   }
+}
+
+/* Рамка навколо елемента, вибраного з клавіатури (Tab). Від кліку мишкою не з'являється. */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }

@@ -1,0 +1,114 @@
+/* Спершу стилі для телефона, а в кінці файлу — що міняється на широкому екрані. */
+
+.bannerImage {
+  display: block; /* без цього під картинкою лишається щілина */
+  width: 100%;
+  height: auto;
+}
+
+.intro {
+  width: 100%;
+  /* Відступи входять у ширину, тому додаємо їх до ширини вмісту. */
+  max-width: calc(var(--content-width) + 2 * var(--page-padding));
+  margin: 0 auto;
+  padding: 16px var(--page-padding) 28px;
+  display: grid;
+  gap: 20px;
+}
+
+/* ── YouTube і TikTok ── */
+
+.channels {
+  display: flex;
+  flex-wrap: wrap; /* при великому збільшенні TikTok переходить у новий рядок */
+  gap: 10px;
+}
+
+.channel {
+  flex: 1 0 auto; /* росте, щоб заповнити рядок, але не стискається менше за вміст */
+  padding: 0 4px;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 14px;
+  background: var(--text);
+  color: var(--on-accent);
+  font-family: var(--font-tektur), var(--font-onest), sans-serif;
+  font-size: 22px; /* однаковий в обох: YouTube виділяють колір і ширина, а не розмір напису */
+  font-weight: 700;
+}
+
+.youtube {
+  flex-grow: 3; /* вільного місця бере втричі більше, як weight у Row */
+  background: var(--accent);
+}
+
+/* ── Текст про команду ── */
+
+.about {
+  max-width: 760px;
+  font-size: 17px;
+}
+
+/* Щоб «k-pop» не розірвало на дефісі. */
+.noWrap {
+  white-space: nowrap;
+}
+
+/* ── Спокійні кнопки ── */
+
+.links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.links a {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.links a:hover {
+  background: var(--surface);
+}
+
+/* ── Широкий екран: текст ліворуч, канали стовпчиком праворуч ── */
+
+@media (min-width: 760px) {
+  .intro {
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px 48px;
+    align-items: center;
+    padding-top: 28px;
+  }
+
+  /* У HTML канали стоять першими, щоб на телефоні бути зверху. Тут текст іде перед ними. */
+  .about {
+    order: -1;
+  }
+
+  .channels {
+    display: grid; /* одна під одною */
+  }
+
+  .channel {
+    font-size: 26px;
+  }
+
+  .youtube {
+    min-height: 84px;
+  }
+
+  /* Від першої лінії сітки до останньої, тобто на всю ширину. */
+  .links {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
