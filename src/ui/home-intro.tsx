@@ -23,20 +23,12 @@ export function HomeIntro() {
         </nav>
 
         {/* Текст команди, дослівно. Не переформульовуємо. */}
-        <div className={styles.about}>
-          <p>
-            Hibikit - це команда творців україномовного контенту.
-            <br />У нас ви знайдете переспіви українською мовою на пісні з аніме, мюзиклів, ігор,
-            також <span className={styles.noWrap}>k-pop</span> та інші цікавинки, що прийдуться до
-            смаку команді та її слухачам.
-          </p>
-          <p>
-            Відповіді на ваші запитання можна знайти у нашому{" "}
-            <a href={LINKS.faq} className={styles.textLink}>
-              FAQ
-            </a>
-          </p>
-        </div>
+        <p className={styles.about}>
+          Hibikit - це команда творців україномовного контенту.
+          <br />У нас ви знайдете переспіви українською мовою на пісні з аніме, мюзиклів, ігор, також{" "}
+          <span className={styles.noWrap}>k-pop</span> та інші цікавинки, що прийдуться до смаку
+          команді та її слухачам.
+        </p>
 
         <nav className={styles.links} aria-label="Посилання">
           <a href={LINKS.faq}>FAQ</a>

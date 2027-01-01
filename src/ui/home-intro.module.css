@@ -36,21 +36,18 @@
   background: var(--text);
   color: var(--on-accent);
   font-family: var(--font-tektur), var(--font-onest), sans-serif;
-  font-size: 19px;
+  font-size: 22px; /* однаковий в обох: YouTube виділяють колір і ширина, а не розмір напису */
   font-weight: 700;
 }
 
 .youtube {
   flex-grow: 3; /* вільного місця бере втричі більше, як weight у Row */
   background: var(--accent);
-  font-size: 25px;
 }
 
 /* ── Текст про команду ── */
 
 .about {
-  display: grid;
-  gap: 12px;
   max-width: 760px;
   font-size: 17px;
 }
@@ -58,11 +55,6 @@
 /* Щоб «k-pop» не розірвало на дефісі. */
 .noWrap {
   white-space: nowrap;
-}
-
-.textLink {
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 /* ── Спокійні кнопки ── */
@@ -106,9 +98,12 @@
     display: grid; /* одна під одною */
   }
 
+  .channel {
+    font-size: 26px;
+  }
+
   .youtube {
     min-height: 84px;
-    font-size: 32px;
   }
 
   /* Від першої лінії сітки до останньої, тобто на всю ширину. */

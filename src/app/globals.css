@@ -64,6 +64,14 @@ a {
   text-decoration: none;
 }
 
+/* Переходи всередині сторінки ("#donate") прокручуються плавно, щоб було видно, що це та сама сторінка.
+   Кому від руху на екрані зле, вмикає в системі «зменшити рух», і тоді перехід миттєвий. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* Рамка навколо елемента, вибраного з клавіатури (Tab). Від кліку мишкою не з'являється. */
 :focus-visible {
   outline: 3px solid var(--accent);

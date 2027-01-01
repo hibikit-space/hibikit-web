@@ -10,11 +10,8 @@ import { OpenDetailsByLink } from "./open-details-by-link";
 // з клавіатури. <summary> — частина, яку видно завжди.
 export function HomeStickers({ packs }: { packs: readonly StickerPack[] }) {
   return (
-    <HomeSection>
-      {/* suppressHydrationWarning: якщо відкрити сайт одразу з #stickers, браузер розгорне блок
-          (додасть open) ще до того, як React звірить сторінку зі своєю розміткою. Так і задумано,
-          тож просимо не попереджати. Діє лише на атрибути самого <details>, не на вміст. */}
-      <details className={styles.stickers} suppressHydrationWarning>
+    <HomeSection id="stickers">
+      <details className={styles.stickers}>
         <summary className={styles.summary}>
           <h2>Стікерпаки</h2>
           <span className={styles.toggle}>
@@ -30,10 +27,8 @@ export function HomeStickers({ packs }: { packs: readonly StickerPack[] }) {
           </span>
         </summary>
 
-        {/* Якір навмисно тут, усередині: коли посилання веде на щось сховане в <details>,
-            браузер сам розгортає блок. Якби id стояв зовні, він лише прокрутив би сторінку.
-            role="list": без маркерів Safari перестає вважати <ul> списком для скрінрідера. */}
-        <ul id="stickers" role="list" className={styles.packs}>
+        {/* role="list": без маркерів Safari перестає вважати <ul> списком для скрінрідера. */}
+        <ul role="list" className={styles.packs}>
           {packs.map((pack) => (
             <li key={pack.url}>
               <a href={pack.url} className={styles.pack}>
@@ -50,7 +45,7 @@ export function HomeStickers({ packs }: { packs: readonly StickerPack[] }) {
           ))}
         </ul>
       </details>
-      <OpenDetailsByLink targetId="stickers" />
+      <OpenDetailsByLink sectionId="stickers" />
     </HomeSection>
   );
 }

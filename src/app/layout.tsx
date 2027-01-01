@@ -18,7 +18,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // Класи шрифтів оголошують CSS-змінні --font-onest і --font-tektur для всього сайту.
-    <html lang="uk" className={`${textFont.variable} ${accentFont.variable}`}>
+    // data-scroll-behavior просить Next не робити плавної прокрутки при переході на іншу сторінку:
+    // там вона має відкриватися одразу згори.
+    <html
+      lang="uk"
+      className={`${textFont.variable} ${accentFont.variable}`}
+      data-scroll-behavior="smooth"
+    >
       <body>{children}</body>
     </html>
   );

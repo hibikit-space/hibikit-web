@@ -2,27 +2,23 @@
 
 import { useEffect } from "react";
 
-// Розгортає <details>, коли посилання веде на елемент усередині нього.
-// Сучасні браузери роблять це самі, але Safari — лише з iOS 26.2, а Firefox — зі 139.
-// На старіших без цього кнопка «Стікерпаки» нічого б не робила.
+// Розгортає <details> у блоці, коли на цей блок веде посилання "#...".
+// Прокручує браузер сам, а от розгортати згорнуте при переході до блоку він не вміє.
 //
 // "use client" угорі: цей файл, на відміну від решти, виконується в браузері.
 // Компонент нічого не малює, лише слухає події.
-export function OpenDetailsByLink({ targetId }: { targetId: string }) {
+export function OpenDetailsByLink({ sectionId }: { sectionId: string }) {
   // useEffect — як DisposableEffect у Compose: код запускається, коли компонент з'явився
   // на сторінці, а повернена функція — це onDispose.
   useEffect(() => {
-    const hash = `#${targetId}`;
+    const hash = `#${sectionId}`;
 
-    // Повертає true, якщо блок був закритий і ми його відкрили.
-    const openDetails = (): boolean => {
-      const details = document.getElementById(targetId)?.closest("details");
-      if (!details || details.open) return false;
-      details.open = true;
-      return true;
+    const openDetails = () => {
+      const details = document.getElementById(sectionId)?.querySelector("details");
+      if (details) details.open = true;
     };
 
-    // Натиснули посилання. Розгортаємо ще до переходу, а прокрутить уже сам браузер.
+    // Натиснули посилання. Розгортаємо ще до прокрутки, щоб браузер знав кінцеву висоту сторінки.
     // Окремо від hashchange: якщо в адресі вже #stickers, повторний клік її не змінює.
     const onClick = (event: MouseEvent) => {
       if (event.target instanceof Element && event.target.closest(`a[href="${hash}"]`)) {
@@ -32,9 +28,7 @@ export function OpenDetailsByLink({ targetId }: { targetId: string }) {
 
     // Сайт відкрили одразу з #stickers або повернулися кнопкою «Назад».
     const openFromAddress = () => {
-      if (window.location.hash === hash && openDetails()) {
-        document.getElementById(targetId)?.scrollIntoView();
-      }
+      if (window.location.hash === hash) openDetails();
     };
 
     openFromAddress();
@@ -44,7 +38,7 @@ export function OpenDetailsByLink({ targetId }: { targetId: string }) {
       document.removeEventListener("click", onClick);
       window.removeEventListener("hashchange", openFromAddress);
     };
-  }, [targetId]);
+  }, [sectionId]);
 
   return null;
 }

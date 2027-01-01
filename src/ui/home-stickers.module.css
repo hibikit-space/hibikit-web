@@ -9,6 +9,9 @@
   border-radius: 8px;
   cursor: pointer;
   list-style: none; /* ховає стандартний трикутник */
+  /* Натискається весь заголовок, але телефон підсвічував би його прямокутником.
+     Прибираємо це, а натискання показує сама кнопка (:active нижче). */
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Те саме для старіших Safari. */
@@ -37,6 +40,10 @@
   background: var(--surface);
 }
 
+.summary:active .toggle {
+  background: var(--border);
+}
+
 .toggle svg {
   fill: none;
   stroke: var(--accent);
@@ -61,8 +68,6 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 26px 14px;
   margin-top: 24px;
-  /* Після переходу за якорем лишає над стікерами місце для заголовка й опису. */
-  scroll-margin-top: 220px;
 }
 
 .pack {
