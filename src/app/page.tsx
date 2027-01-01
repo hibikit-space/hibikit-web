@@ -2,7 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { getAllCovers } from "@/data/repository";
+import { HomeContacts } from "@/ui/home-contacts";
+import { HomeDonate } from "@/ui/home-donate";
 import { HomeIntro } from "@/ui/home-intro";
+import { HomeStickers } from "@/ui/home-stickers";
 
 import styles from "./page.module.css";
 
@@ -24,6 +27,9 @@ export default async function Home() {
           </li>
         ))}
       </ul>
+      <HomeDonate />
+      <HomeStickers />
+      <HomeContacts />
     </main>
   );
 }

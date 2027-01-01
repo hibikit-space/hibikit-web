@@ -38,10 +38,12 @@ export function HomeIntro() {
           </p>
         </div>
 
-        {/* TODO(крок 2): «Задонатити» і «Стікерпаки», коли з'являться самі блоки. */}
         <nav className={styles.links} aria-label="Посилання">
           <a href={LINKS.faq}>FAQ</a>
           <a href={LINKS.linktree}>Linktree</a>
+          {/* "#..." — якір: прокручує до блоку з таким id на цій же сторінці. */}
+          <a href="#donate">Задонатити</a>
+          <a href="#stickers">Стікерпаки</a>
         </nav>
       </div>
     </>

@@ -1,0 +1,21 @@
+/* Спільне для блоків головної: смуга на всю ширину, а вміст по центру, не ширший за --content-width. */
+
+.section {
+  padding: 28px var(--page-padding);
+}
+
+.content {
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+.content h2 {
+  /* Розмір росте разом з екраном, але не менший за 26px і не більший за 38px. */
+  font-size: clamp(26px, 3.4vw, 38px);
+}
+
+@media (min-width: 760px) {
+  .section {
+    padding-block: 44px; /* лише зверху і знизу */
+  }
+}

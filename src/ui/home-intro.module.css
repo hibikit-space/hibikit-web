@@ -11,9 +11,10 @@
 
 .intro {
   width: 100%;
-  max-width: 1180px;
+  /* Відступи входять у ширину, тому додаємо їх до ширини вмісту. */
+  max-width: calc(var(--content-width) + 2 * var(--page-padding));
   margin: 0 auto;
-  padding: 16px 16px 28px;
+  padding: 16px var(--page-padding) 28px;
   display: grid;
   gap: 20px;
 }
@@ -94,7 +95,7 @@
     grid-template-columns: 1.5fr 1fr;
     gap: 20px 48px;
     align-items: center;
-    padding: 28px;
+    padding-top: 28px;
   }
 
   /* У HTML канали стоять першими, щоб на телефоні бути зверху. Тут текст іде перед ними. */
@@ -114,5 +115,6 @@
   /* Від першої лінії сітки до останньої, тобто на всю ширину. */
   .links {
     grid-column: 1 / -1;
+    grid-template-columns: repeat(4, 1fr);
   }
 }

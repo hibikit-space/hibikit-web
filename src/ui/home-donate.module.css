@@ -1,0 +1,109 @@
+.donate {
+  background: var(--paper);
+  color: var(--on-accent);
+}
+
+/* На світлому тлі помаранчеву рамку фокуса погано видно. */
+.donate :focus-visible {
+  outline-color: var(--on-accent);
+}
+
+.cards {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  border-radius: 16px;
+  overflow: hidden; /* обрізає картинку по заокруглених кутах */
+  background: var(--paper-card);
+}
+
+/* ── Картинка картки ── */
+
+.art {
+  height: 170px;
+  padding: 10px 18px;
+  background: #ffffff;
+}
+
+.art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* як ContentScale.Fit: уся картинка, без обрізання */
+}
+
+.teamArt {
+  background: var(--surface);
+}
+
+/* ── Текст картки ── */
+
+.text {
+  padding: 18px 18px 20px;
+}
+
+.text h3 {
+  font-size: 22px;
+}
+
+.text p {
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.text .call {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* Виглядає як кнопка, але натискається вся картка. */
+.site {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 0 18px;
+  border-radius: 22px;
+  background: var(--on-accent);
+  color: var(--paper-card);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@media (min-width: 760px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .art {
+    height: 210px;
+  }
+
+  /* Фонд — на всю ширину: логотип ліворуч, текст праворуч. */
+  .main {
+    grid-column: 1 / -1;
+    grid-template-columns: 5fr 7fr;
+    align-items: center;
+  }
+
+  .main .art {
+    height: 100%;
+    min-height: 230px;
+    display: flex;
+    align-items: center;
+  }
+
+  .main .art img {
+    height: auto;
+  }
+
+  .main h3 {
+    font-size: 30px;
+  }
+}

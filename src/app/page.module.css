@@ -17,9 +17,9 @@
 .covers {
   list-style: none;
   width: 100%;
-  max-width: 1180px;
+  max-width: calc(var(--content-width) + 2 * var(--page-padding));
   margin: 0 auto;
-  padding: 0 16px 28px;
+  padding: 0 var(--page-padding) 28px;
   display: flex;
   flex-direction: column;
   gap: 8px;
