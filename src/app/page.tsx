@@ -21,9 +21,9 @@ export default async function Home() {
     <>
       <main>
         <HomeIntro />
-        {/* Тимчасово, доки немає полиць: посилання на кавери, щоб не вводити адреси руками. */}
+        {/* Тимчасово, доки немає полиць: кілька найновіших каверів. */}
         <ul className={styles.covers}>
-          {covers.map((cover) => (
+          {covers.slice(0, 5).map((cover) => (
             <li key={cover.id}>
               <Link href={`/covers/${cover.slug}`} className={styles.coverLink}>
                 {/* Котик замість маркера списку. alt="": назва каверу поруч уже є текстом. */}

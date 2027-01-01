@@ -145,6 +145,9 @@ describe("validateData", () => {
       ["оригінал по http", { ...exampleCover, originalUrl: "http://example.com" }, "не https-посилання"],
       ["оригінал, що не є посиланням", { ...exampleCover, originalUrl: "оригінал" }, "не https-посилання"],
       ["порожню назву", { ...exampleCover, title: "" }, "порожня назва"],
+      ["пробіли на краях назви", { ...exampleCover, title: "Example Song " }, "пробіли на краях назви"],
+      ["порожнє джерело", { ...exampleCover, source: " " }, "порожнє джерело"],
+      ["наше відео замість оригіналу", { ...exampleCover, originalUrl: `https://youtu.be/${exampleCover.youtubeId}` }, "веде на наше ж відео"],
       ["кавер без категорій", { ...exampleCover, categories: [] }, "немає жодної категорії"],
       ["двічі одну категорію", { ...exampleCover, categories: ["anime", "anime"] }, 'категорія "anime" вказана двічі'],
       // `as string as CategoryCode` — навмисно обманюємо компілятор, щоб імітувати
@@ -177,10 +180,26 @@ describe("validateData", () => {
       ]);
     });
 
-    it("не пропускає два кавери з однаковим slug", () => {
-      const clone = { ...exampleCover, id: "44444444-4444-4444-8444-444444444444" as Cover["id"] };
-      expect(validate([exampleCover, clone])).toEqual([
-        expect.stringContaining('Кілька каверів зі slug "example-song"'),
+    // Копія каверу, у якій замінили все, крім одного поля.
+    const anotherCover: Cover = {
+      ...exampleCover,
+      id: "44444444-4444-4444-8444-444444444444",
+      slug: "another-song",
+      youtubeId: "AAAAAAAAAAA",
+      catImagePath: "/covers/another-song.webp",
+    };
+
+    it("пропускає два кавери на той самий оригінал", () => {
+      expect(validate([exampleCover, anotherCover])).toEqual([]);
+    });
+
+    it.each<[string, Partial<Cover>, string]>([
+      ["slug", { slug: exampleCover.slug }, 'Кілька каверів зі slug "example-song"'],
+      ["відео", { youtubeId: exampleCover.youtubeId }, "з тим самим відео"],
+      ["котик", { catImagePath: exampleCover.catImagePath }, "з тим самим котиком"],
+    ])("не пропускає два кавери з однаковим полем: %s", (_description, forgotten, expected) => {
+      expect(validate([exampleCover, { ...anotherCover, ...forgotten }])).toEqual([
+        expect.stringContaining(expected),
       ]);
     });
   });

@@ -26,7 +26,7 @@ export type Cover = {
   readonly originalUrl?: string;
   readonly publishedAt: IsoDate;
   readonly categories: readonly CategoryCode[];
-  // Шлях до котика від кореня сайту, наприклад "/covers/example-song.png".
+  // Шлях до котика від кореня сайту, наприклад "/covers/example-song.webp".
   readonly catImagePath: string;
   // Порядок тут не важливий: на сторінці сортуємо за ROLE_ORDER.
   readonly credits: readonly Credit[];
