@@ -7,6 +7,6 @@ export default defineConfig({
   },
   test: {
     // Тести лежать поруч з кодом: validate.ts → validate.test.ts.
-    include: ["src/**/*.test.ts"],
+    include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
   },
 });
