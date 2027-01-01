@@ -83,17 +83,31 @@ export function validateData(
   for (const slug of findDuplicates(covers.map((c) => c.slug))) {
     errors.push(`Кілька каверів зі slug "${slug}"`);
   }
+  // Новий кавер зазвичай роблять копією сусіднього. Так ловимо поле, яке забули змінити.
+  // Спільний оригінал — не помилка: буває кавер і ремікс на ту саму пісню.
+  for (const youtubeId of findDuplicates(covers.map((c) => c.youtubeId))) {
+    errors.push(`Кілька каверів з тим самим відео ${youtubeId}`);
+  }
+  for (const path of findDuplicates(covers.map((c) => c.catImagePath))) {
+    errors.push(`Кілька каверів з тим самим котиком ${path}`);
+  }
 
   for (const cover of covers) {
     const where = `Кавер "${cover.slug}"`;
     if (!UUID.test(cover.id)) errors.push(`${where}: id не схожий на UUID: ${cover.id}`);
     if (!SLUG.test(cover.slug)) errors.push(`${where}: некоректний slug`);
     if (cover.title.trim() === "") errors.push(`${where}: порожня назва`);
+    else if (cover.title !== cover.title.trim()) errors.push(`${where}: пробіли на краях назви`);
+    if (cover.source.trim() === "") errors.push(`${where}: порожнє джерело`);
+    else if (cover.source !== cover.source.trim()) errors.push(`${where}: пробіли на краях джерела`);
     if (!YOUTUBE_ID.test(cover.youtubeId)) {
       errors.push(`${where}: youtubeId має бути 11 символів, а не "${cover.youtubeId}"`);
     }
     if (cover.originalUrl !== undefined && !isHttpsUrl(cover.originalUrl)) {
       errors.push(`${where}: оригінал — не https-посилання: ${cover.originalUrl}`);
+    }
+    if (cover.originalUrl?.includes(cover.youtubeId)) {
+      errors.push(`${where}: оригінал веде на наше ж відео`);
     }
     if (!isRealIsoDate(cover.publishedAt)) {
       errors.push(`${where}: такої дати не існує: ${cover.publishedAt}`);
@@ -169,7 +183,7 @@ function isHttpsUrl(value: string): boolean {
   return URL.canParse(value) && new URL(value).protocol === "https:";
 }
 
-// Шляхи на кшталт "/covers/example.png" сайт віддає з папки public/.
+// Шляхи на кшталт "/covers/example.webp" сайт віддає з папки public/.
 // Перевірка працює під час збірки (на диску), а не в браузері відвідувача.
 function publicFileExists(path: string): boolean {
   return path.startsWith("/") && existsSync(join(process.cwd(), "public", path));
