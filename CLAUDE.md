@@ -15,7 +15,7 @@
 - Зараз: Next.js 16 (App Router, код у `src/`), CSS Modules, ESLint, Vitest.
   Зроблено [сторінку каверу](docs/features/cover-page.md), верх та низ
   [головної](docs/features/home-page.md) й [імпорт](docs/features/import-covers.md) усіх каверів.
-  Далі звірка даних з YouTube і полиці головної.
+  Дані [звірено з YouTube](docs/features/youtube-check.md). Далі полиці головної й «Усі кавери».
 - Кавери й учасників правимо просто в `src/data/`. `scripts/notion-import/` був одноразовим:
   з `--write` не запускати, затре правки. Помилки, які свідомо лишаємо, — у `src/data/known-issues.md`.
 - Хостинг — Cloudflare Workers ([ADR-0005](docs/decisions/0005-hosting-cloudflare-workers.md)).
