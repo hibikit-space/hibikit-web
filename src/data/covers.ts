@@ -27,7 +27,9 @@ export const COVERS: readonly Cover[] = [
       { role: "choir", memberId: "008aea4b-5bcc-4819-985d-4a0a0699c9e1" }, // Snail
       { role: "choir", memberId: "4b80859e-f40a-42b6-9323-ebde17e4de1b" }, // NataNao
       { role: "tuning", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
+      { role: "tuning", memberId: "aca3ba47-50bd-4da3-8012-b768f1b2984b" }, // Kori
       { role: "timing", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
+      { role: "timing", memberId: "aca3ba47-50bd-4da3-8012-b768f1b2984b" }, // Kori
       { role: "harmonyArrangement", memberId: "aca3ba47-50bd-4da3-8012-b768f1b2984b" }, // Kori
       { role: "mixing", memberId: "27067168-e781-4e9d-9be1-818d98a1ea78" }, // Rendallk
       { role: "art", memberId: "6b99c214-c10b-4487-a6c6-b62f94a55222" }, // Kapellukh
@@ -371,7 +373,7 @@ export const COVERS: readonly Cover[] = [
       { role: "tuning", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
       { role: "timing", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
       { role: "harmonyArrangement", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
-      { role: "mixing", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
+      { role: "mixing", memberId: "cfcd3237-7f53-4d40-b069-cbf6b5c04a05" }, // Witch Of Despair
       { role: "instrumental", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
       { role: "art", memberId: "6b99c214-c10b-4487-a6c6-b62f94a55222" }, // Kapellukh
       { role: "video", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
@@ -395,10 +397,10 @@ export const COVERS: readonly Cover[] = [
       { role: "tuning", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
       { role: "timing", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
       { role: "harmonyArrangement", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
-      { role: "mixing", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
+      { role: "mixing", memberId: "cfcd3237-7f53-4d40-b069-cbf6b5c04a05" }, // Witch Of Despair
       { role: "instrumental", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
       { role: "art", memberId: "062f18e6-31e3-40b2-a396-71859ce9be97" }, // KsenaKot
-      { role: "art", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
+      { role: "art", memberId: "cfcd3237-7f53-4d40-b069-cbf6b5c04a05" }, // Witch Of Despair
       { role: "video", memberId: "3fc5c304-6da0-8000-a7aa-f1f2211ab87a" }, // Empty
       { role: "coverArt", memberId: "f87c8e13-c056-4399-8474-1b4dc3caee99" }, // bonnbonn3000
     ],
@@ -793,7 +795,7 @@ export const COVERS: readonly Cover[] = [
       { role: "tuning", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
       { role: "timing", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
       { role: "harmonyArrangement", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
-      { role: "mixing", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
+      { role: "mixing", memberId: "cfcd3237-7f53-4d40-b069-cbf6b5c04a05" }, // Witch Of Despair
       { role: "art", memberId: "6b99c214-c10b-4487-a6c6-b62f94a55222" }, // Kapellukh
       { role: "video", memberId: "ed9d1d29-c2bc-4c24-a8b6-de2987b2d967" }, // Embiryne
       { role: "coverArt", memberId: "ed9d1d29-c2bc-4c24-a8b6-de2987b2d967" }, // Embiryne
@@ -1161,7 +1163,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "1495c304-6da0-80c5-91df-ccb6d847eac4" }, // loemyn
       { role: "animation", memberId: "ce6cc03d-40d4-4bf6-bef1-de4754e1f8af" }, // Academicc
       { role: "video", memberId: "ed9d1d29-c2bc-4c24-a8b6-de2987b2d967" }, // Embiryne
-      { role: "coverArt", memberId: "ed9d1d29-c2bc-4c24-a8b6-de2987b2d967" }, // Embiryne
+      { role: "coverArt", memberId: "8c8b3e1e-95cf-4a19-8b8a-e94501c0eb0a" }, // finerienn
     ],
   },
   {
@@ -2092,7 +2094,7 @@ export const COVERS: readonly Cover[] = [
     title: "ON THE WAY",
     source: "Dandadan S2 OP",
     youtubeId: "EC9Fv0iOPYI",
-    originalUrl: "https://www.youtube.com/watch?v=g5ebVwk_7Do",
+    originalUrl: "https://www.youtube.com/watch?v=NLIGDjKBLY0",
     publishedAt: "2025-07-13",
     categories: ["anime"],
     catImagePath: "/covers/on-the-way-dandadan-s2-op.webp",
@@ -3908,14 +3910,14 @@ export const COVERS: readonly Cover[] = [
   },
   {
     id: "1225c304-6da0-8020-a857-c8fa9eed24e9",
-    slug: "paradox-vinland-saga-op2",
+    slug: "paradox-vinland-saga-op4",
     title: "Paradox",
-    source: "Vinland Saga OP2",
+    source: "Vinland Saga OP4",
     youtubeId: "br8DUBr10cI",
     originalUrl: "https://www.youtube.com/watch?v=AcJUYGD8zjk",
     publishedAt: "2024-10-17",
     categories: ["anime"],
-    catImagePath: "/covers/paradox-vinland-saga-op2.webp",
+    catImagePath: "/covers/paradox-vinland-saga-op4.webp",
     credits: [
       { role: "translation", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
       { role: "vocals", memberId: "d3981def-650f-4884-8874-863bb8cb429b" }, // Oli
@@ -4233,6 +4235,7 @@ export const COVERS: readonly Cover[] = [
     title: "March of the Ukrainian Army",
     source: "Гімн ОУН",
     youtubeId: "gJoLNPg1ukA",
+    originalUrl: "https://www.youtube.com/watch?v=kFmyeRaEe_E",
     publishedAt: "2024-08-24",
     categories: ["other"],
     catImagePath: "/covers/march-of-the-ukrainian-army-himn-oun.webp",
@@ -4248,6 +4251,8 @@ export const COVERS: readonly Cover[] = [
       { role: "mixing", memberId: "1e83066d-3949-4096-9f37-1af30c305e07" }, // GaiUli
       { role: "video", memberId: "ef2ce397-4d0e-4fd7-8780-9c66c36f9e6d" }, // Iruu
       { role: "coverArt", memberId: "ed9d1d29-c2bc-4c24-a8b6-de2987b2d967" }, // Embiryne
+      { role: "tuning", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
+      { role: "timing", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
     ],
   },
   {
@@ -4408,7 +4413,7 @@ export const COVERS: readonly Cover[] = [
       { role: "harmonyArrangement", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
       { role: "mixing", memberId: "d3981def-650f-4884-8874-863bb8cb429b" }, // Oli
       { role: "art", memberId: "ce6cc03d-40d4-4bf6-bef1-de4754e1f8af" }, // Academicc
-      { role: "art", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar/pechenig
+      { role: "art", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar
       { role: "video", memberId: "ef2ce397-4d0e-4fd7-8780-9c66c36f9e6d" }, // Iruu
       { role: "coverArt", memberId: "ed9d1d29-c2bc-4c24-a8b6-de2987b2d967" }, // Embiryne
     ],
@@ -4594,7 +4599,7 @@ export const COVERS: readonly Cover[] = [
       { role: "vocals", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
       { role: "tuning", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
       { role: "timing", memberId: "6b99c214-c10b-4487-a6c6-b62f94a55222" }, // Kapellukh
-      { role: "mixing", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
+      { role: "mixing", memberId: "cfcd3237-7f53-4d40-b069-cbf6b5c04a05" }, // Witch Of Despair
       { role: "art", memberId: "f87c8e13-c056-4399-8474-1b4dc3caee99" }, // bonnbonn3000
       { role: "art", memberId: "6b99c214-c10b-4487-a6c6-b62f94a55222" }, // Kapellukh
       { role: "animation", memberId: "f87c8e13-c056-4399-8474-1b4dc3caee99" }, // bonnbonn3000
@@ -5407,7 +5412,7 @@ export const COVERS: readonly Cover[] = [
       { role: "tuning", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
       { role: "timing", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
       { role: "mixing", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
-      { role: "art", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar/pechenig
+      { role: "art", memberId: "2ac36c10-3afa-4563-9fbf-4395da6ffb12" }, // pechenig
       { role: "video", memberId: "f7097f6d-3348-4522-a039-f842ac7823c5" }, // finkle
       { role: "coverArt", memberId: "ed9d1d29-c2bc-4c24-a8b6-de2987b2d967" }, // Embiryne
       { role: "coverArt", memberId: "062f18e6-31e3-40b2-a396-71859ce9be97" }, // KsenaKot
@@ -5453,7 +5458,7 @@ export const COVERS: readonly Cover[] = [
       { role: "literalTranslation", memberId: "f7097f6d-3348-4522-a039-f842ac7823c5" }, // finkle
       { role: "vocals", memberId: "070771b7-822e-42d2-a509-d03e059c6d8b" }, // youwii
       { role: "tuning", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
-      { role: "timing", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar/pechenig
+      { role: "timing", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar
       { role: "mixing", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
       { role: "art", memberId: "8c8b3e1e-95cf-4a19-8b8a-e94501c0eb0a" }, // finerienn
       { role: "video", memberId: "8c8b3e1e-95cf-4a19-8b8a-e94501c0eb0a" }, // finerienn
@@ -5739,7 +5744,7 @@ export const COVERS: readonly Cover[] = [
       { role: "harmonyArrangement", memberId: "76fa7c18-76d4-4455-b555-9a553f603de6" }, // EiviLam
       { role: "mixing", memberId: "d3981def-650f-4884-8874-863bb8cb429b" }, // Oli
       { role: "art", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
-      { role: "video", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar/pechenig
+      { role: "video", memberId: "2ac36c10-3afa-4563-9fbf-4395da6ffb12" }, // pechenig
       { role: "coverArt", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
       { role: "coverArt", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
     ],
@@ -5760,7 +5765,7 @@ export const COVERS: readonly Cover[] = [
       { role: "tuning", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
       { role: "timing", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
       { role: "mixing", memberId: "27067168-e781-4e9d-9be1-818d98a1ea78" }, // Rendallk
-      { role: "art", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar/pechenig
+      { role: "art", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar
       { role: "art", memberId: "070771b7-822e-42d2-a509-d03e059c6d8b" }, // youwii
       { role: "art", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
       { role: "video", memberId: "5c2a7474-75ed-4977-a724-34f43466577c" }, // mooncatcher
@@ -5897,7 +5902,7 @@ export const COVERS: readonly Cover[] = [
       { role: "backingVocals", memberId: "d3981def-650f-4884-8874-863bb8cb429b" }, // Oli
       { role: "tuning", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
       { role: "timing", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
-      { role: "mixing", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
+      { role: "mixing", memberId: "cfcd3237-7f53-4d40-b069-cbf6b5c04a05" }, // Witch Of Despair
       { role: "art", memberId: "5a2d6b0c-7579-40b5-be8f-64aff5ace15e" }, // killusb
       { role: "art", memberId: "f79f8928-1336-468b-b0c1-6e9a8b6df3f0" }, // Nawkuun
       { role: "video", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
@@ -5959,7 +5964,7 @@ export const COVERS: readonly Cover[] = [
     source: "Elder Scrolls",
     youtubeId: "hbkeoN_CB5g",
     originalUrl: "https://www.youtube.com/watch?v=2-lGevvO2vw",
-    publishedAt: "2023-10-15",
+    publishedAt: "2023-10-08",
     categories: ["games"],
     catImagePath: "/covers/three-hearts-as-one-elder-scrolls.webp",
     credits: [
@@ -6144,9 +6149,12 @@ export const COVERS: readonly Cover[] = [
       { role: "choir", memberId: "27067168-e781-4e9d-9be1-818d98a1ea78" }, // Rendallk
       { role: "choir", memberId: "c8d1323a-e96a-404b-8997-a4f9c9d915e4" }, // Riterum
       { role: "choir", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
+      { role: "tuning", memberId: "76fa7c18-76d4-4455-b555-9a553f603de6" }, // EiviLam
       { role: "tuning", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
+      { role: "tuning", memberId: "d3981def-650f-4884-8874-863bb8cb429b" }, // Oli
+      { role: "timing", memberId: "76fa7c18-76d4-4455-b555-9a553f603de6" }, // EiviLam
+      { role: "timing", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
       { role: "timing", memberId: "d3981def-650f-4884-8874-863bb8cb429b" }, // Oli
-      { role: "harmonyArrangement", memberId: "76fa7c18-76d4-4455-b555-9a553f603de6" }, // EiviLam
       { role: "mixing", memberId: "d3981def-650f-4884-8874-863bb8cb429b" }, // Oli
       { role: "art", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
       { role: "video", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
@@ -6271,8 +6279,8 @@ export const COVERS: readonly Cover[] = [
       { role: "mixing", memberId: "1e83066d-3949-4096-9f37-1af30c305e07" }, // GaiUli
       { role: "instrumental", memberId: "1e83066d-3949-4096-9f37-1af30c305e07" }, // GaiUli
       { role: "art", memberId: "83fca6d0-9602-4ea3-80b4-607147842772" }, // V
-      { role: "animation", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar/pechenig
-      { role: "video", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar/pechenig
+      { role: "animation", memberId: "2ac36c10-3afa-4563-9fbf-4395da6ffb12" }, // pechenig
+      { role: "video", memberId: "2ac36c10-3afa-4563-9fbf-4395da6ffb12" }, // pechenig
       { role: "coverArt", memberId: "062f18e6-31e3-40b2-a396-71859ce9be97" }, // KsenaKot
     ],
   },
@@ -6362,8 +6370,8 @@ export const COVERS: readonly Cover[] = [
       { role: "tuning", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
       { role: "timing", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
       { role: "mixing", memberId: "27067168-e781-4e9d-9be1-818d98a1ea78" }, // Rendallk
-      { role: "art", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar/pechenig
-      { role: "video", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar/pechenig
+      { role: "art", memberId: "2ac36c10-3afa-4563-9fbf-4395da6ffb12" }, // pechenig
+      { role: "video", memberId: "2ac36c10-3afa-4563-9fbf-4395da6ffb12" }, // pechenig
       { role: "coverArt", memberId: "8c8b3e1e-95cf-4a19-8b8a-e94501c0eb0a" }, // finerienn
     ],
   },
@@ -6459,7 +6467,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
       { role: "video", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
       { role: "coverArt", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
-      { role: "coverArt", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
+      { role: "coverArt", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
     ],
   },
   {
@@ -6512,7 +6520,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "5eeb9839-2751-415d-afcb-c225dcee8f9e" }, // Ash
       { role: "video", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
       { role: "coverArt", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
-      { role: "coverArt", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
+      { role: "coverArt", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
     ],
   },
   {
@@ -6535,7 +6543,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "83fca6d0-9602-4ea3-80b4-607147842772" }, // V
       { role: "video", memberId: "f7097f6d-3348-4522-a039-f842ac7823c5" }, // finkle
       { role: "coverArt", memberId: "062f18e6-31e3-40b2-a396-71859ce9be97" }, // KsenaKot
-      { role: "coverArt", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
+      { role: "coverArt", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
     ],
   },
   {
@@ -6552,12 +6560,12 @@ export const COVERS: readonly Cover[] = [
       { role: "translation", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
       { role: "vocals", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
       { role: "tuning", memberId: "c8d1323a-e96a-404b-8997-a4f9c9d915e4" }, // Riterum
-      { role: "tuning", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar/pechenig
+      { role: "tuning", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar
       { role: "timing", memberId: "c8d1323a-e96a-404b-8997-a4f9c9d915e4" }, // Riterum
-      { role: "timing", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar/pechenig
+      { role: "timing", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar
       { role: "mixing", memberId: "1e83066d-3949-4096-9f37-1af30c305e07" }, // GaiUli
       { role: "art", memberId: "83fca6d0-9602-4ea3-80b4-607147842772" }, // V
-      { role: "video", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar/pechenig
+      { role: "video", memberId: "2ac36c10-3afa-4563-9fbf-4395da6ffb12" }, // pechenig
       { role: "coverArt", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
       { role: "coverArt", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
     ],
@@ -6582,7 +6590,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "062f18e6-31e3-40b2-a396-71859ce9be97" }, // KsenaKot
       { role: "video", memberId: "ce384cca-25ba-4183-b7a9-f3172d80afd1" }, // Helga Victim
       { role: "coverArt", memberId: "062f18e6-31e3-40b2-a396-71859ce9be97" }, // KsenaKot
-      { role: "coverArt", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
+      { role: "coverArt", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
     ],
   },
   {
@@ -6605,7 +6613,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "5a2d6b0c-7579-40b5-be8f-64aff5ace15e" }, // killusb
       { role: "video", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
       { role: "coverArt", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
-      { role: "coverArt", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
+      { role: "coverArt", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
     ],
   },
   {
@@ -6697,7 +6705,7 @@ export const COVERS: readonly Cover[] = [
       { role: "tuning", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
       { role: "timing", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
       { role: "mixing", memberId: "d3981def-650f-4884-8874-863bb8cb429b" }, // Oli
-      { role: "art", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar/pechenig
+      { role: "art", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar
       { role: "video", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
       { role: "coverArt", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
     ],
@@ -6742,7 +6750,7 @@ export const COVERS: readonly Cover[] = [
       { role: "timing", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
       { role: "harmonyArrangement", memberId: "76fa7c18-76d4-4455-b555-9a553f603de6" }, // EiviLam
       { role: "mixing", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
-      { role: "instrumental", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
+      { role: "instrumental", memberId: "cfcd3237-7f53-4d40-b069-cbf6b5c04a05" }, // Witch Of Despair
       { role: "guitar", memberId: "d3981def-650f-4884-8874-863bb8cb429b" }, // Oli
       { role: "art", memberId: "062f18e6-31e3-40b2-a396-71859ce9be97" }, // KsenaKot
       { role: "video", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
@@ -6881,7 +6889,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "7ac4cf4e-e518-4302-95d6-9cb01929fe34" }, // AmaDeusAmantius
       { role: "video", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
       { role: "coverArt", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
-      { role: "coverArt", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
+      { role: "coverArt", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
     ],
   },
   {
@@ -6906,7 +6914,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
       { role: "video", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
       { role: "coverArt", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
-      { role: "coverArt", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
+      { role: "coverArt", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
     ],
   },
   {
@@ -6947,7 +6955,7 @@ export const COVERS: readonly Cover[] = [
       { role: "tuning", memberId: "d3981def-650f-4884-8874-863bb8cb429b" }, // Oli
       { role: "timing", memberId: "d3981def-650f-4884-8874-863bb8cb429b" }, // Oli
       { role: "mixing", memberId: "d3981def-650f-4884-8874-863bb8cb429b" }, // Oli
-      { role: "art", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar/pechenig
+      { role: "art", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar
       { role: "video", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
       { role: "coverArt", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
       { role: "coverArt", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
@@ -6971,10 +6979,10 @@ export const COVERS: readonly Cover[] = [
       { role: "timing", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
       { role: "harmonyArrangement", memberId: "76fa7c18-76d4-4455-b555-9a553f603de6" }, // EiviLam
       { role: "mixing", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
-      { role: "art", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar/pechenig
+      { role: "art", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar
       { role: "video", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
       { role: "coverArt", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
-      { role: "coverArt", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
+      { role: "coverArt", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
     ],
   },
   {
@@ -6995,7 +7003,7 @@ export const COVERS: readonly Cover[] = [
       { role: "timing", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
       { role: "timing", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
       { role: "mixing", memberId: "1e83066d-3949-4096-9f37-1af30c305e07" }, // GaiUli
-      { role: "art", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar/pechenig
+      { role: "art", memberId: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d" }, // yuevar
       { role: "video", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
       { role: "coverArt", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
       { role: "coverArt", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
@@ -7055,7 +7063,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "7ac4cf4e-e518-4302-95d6-9cb01929fe34" }, // AmaDeusAmantius
       { role: "video", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
       { role: "coverArt", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
-      { role: "coverArt", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
+      { role: "coverArt", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
     ],
   },
   {
@@ -7075,7 +7083,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "83fca6d0-9602-4ea3-80b4-607147842772" }, // V
       { role: "video", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
       { role: "coverArt", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
-      { role: "coverArt", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
+      { role: "coverArt", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
     ],
   },
   {
@@ -7140,7 +7148,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "f87c8e13-c056-4399-8474-1b4dc3caee99" }, // bonnbonn3000
       { role: "video", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
       { role: "coverArt", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
-      { role: "coverArt", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
+      { role: "coverArt", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
     ],
   },
   {

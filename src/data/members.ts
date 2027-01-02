@@ -2,6 +2,7 @@ import type { Member } from "@/domain/member";
 
 // Усі учасники, за абеткою slug. Перенесені з Notion 2027-01-01, далі правимо просто тут.
 // id — ID сторінки учасника в Notion у канонічному вигляді UUID. Його не змінюємо ніколи.
+// Нові учасники й другі персони отримують новий випадковий UUID.
 // Немає iconPath — немає власного маскота: UI підставить стандартного.
 // Картинки лежать у public/members/: усе з public/ сайт віддає від кореня ("/members/...").
 export const MEMBERS: readonly Member[] = [
@@ -425,6 +426,15 @@ export const MEMBERS: readonly Member[] = [
     status: "active",
   },
   {
+    // Маскот спільний з основною персоною.
+    id: "2ac36c10-3afa-4563-9fbf-4395da6ffb12",
+    slug: "pechenig",
+    name: "pechenig",
+    iconPath: "/members/yuevar.webp",
+    personaOf: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d", // yuevar
+    status: "former",
+  },
+  {
     id: "92c8362c-0479-4b01-82c1-ee442b05be82",
     slug: "phantom65",
     name: "Phantom65",
@@ -571,6 +581,15 @@ export const MEMBERS: readonly Member[] = [
     status: "former",
   },
   {
+    // Свого маскота поки немає, тому той самий, що в основної персони.
+    id: "cfcd3237-7f53-4d40-b069-cbf6b5c04a05",
+    slug: "witch-of-despair",
+    name: "Witch Of Despair",
+    iconPath: "/members/seriousdamir.webp",
+    personaOf: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3", // SeriousDamir
+    status: "active",
+  },
+  {
     id: "070771b7-822e-42d2-a509-d03e059c6d8b",
     slug: "youwii",
     name: "youwii",
@@ -578,10 +597,11 @@ export const MEMBERS: readonly Member[] = [
     status: "former",
   },
   {
+    // У Notion був один запис «yuevar/pechenig».
     id: "3f0015b3-af5c-42c7-bb60-c98f1f87f91d",
-    slug: "yuevar-pechenig",
-    name: "yuevar/pechenig",
-    iconPath: "/members/yuevar-pechenig.webp",
+    slug: "yuevar",
+    name: "yuevar",
+    iconPath: "/members/yuevar.webp",
     status: "former",
   },
 ];
