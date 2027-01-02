@@ -15,6 +15,27 @@
 | `u-acoustic-millenium-parade-x-belle` | Millenium parade | millennium parade |
 | `hwa-sa-twit-k-pop` | Hwa Sa TWIT — k-pop | TWIT — Hwasa (Mamamoo): Hwasa це виконавиця, а не частина назви |
 
+## Описи на YouTube
+
+Тут навпаки: на сайті правильно, а в описі відео когось забули.
+
+| Кавер (slug) | Чого бракує в описі |
+|---|---|
+| `i-really-want-to-stay-at-your-house-cyberpunk` | Відео: sovenya |
+| `apt-rose-bruno-mars` | Хор: Iruu, sovenya |
+
 ## Обкладинки
 
 Поки порожньо.
+
+## Не помилки, а винятки
+
+У цих каверах ролі «Арт» справді немає:
+
+- `flower-in-a-hurricane-grand-theft-auto-vi-ost`
+- `apt-rose-bruno-mars`
+- `march-of-the-ukrainian-army-himn-oun`
+- `zrodylys-my-velykoi-hodyny-himn-oun-upa`
+- `u-acoustic-millenium-parade-x-belle`
+- `chitty-chitty-bang-bang-ya-boy-kongmin-op`
+- `kick-back-chainsaw-man-op`
