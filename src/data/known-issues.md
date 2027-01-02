@@ -13,9 +13,8 @@
 | `mili-ga1ahad-and-scientific-witchery` | Mili — Ga1ahad and Scientific Witchery | навпаки: Mili — це гурт, а решта — назва пісні |
 | `chitty-chitty-bang-bang-ya-boy-kongmin-op` | Ya Boy Kongmin | Ya Boy Kongming |
 | `u-acoustic-millenium-parade-x-belle` | Millenium parade | millennium parade |
+| `hwa-sa-twit-k-pop` | Hwa Sa TWIT — k-pop | TWIT — Hwasa (Mamamoo): Hwasa це виконавиця, а не частина назви |
 
 ## Обкладинки
 
-| Кавер (slug) | Як є | Як мало б бути |
-|---|---|---|
-| `defying-gravity-wicked` | DEFIYNG | DEFYING |
+Поки порожньо.

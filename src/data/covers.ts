@@ -237,7 +237,6 @@ export const COVERS: readonly Cover[] = [
       { role: "choir", memberId: "4165c304-6da0-8072-b847-dfae9615b597" }, // pita_guy
       { role: "tuning", memberId: "aca3ba47-50bd-4da3-8012-b768f1b2984b" }, // Kori
       { role: "timing", memberId: "aca3ba47-50bd-4da3-8012-b768f1b2984b" }, // Kori
-      { role: "harmonyArrangement", memberId: "aca3ba47-50bd-4da3-8012-b768f1b2984b" }, // Kori
       { role: "mixing", memberId: "1e83066d-3949-4096-9f37-1af30c305e07" }, // GaiUli
       { role: "art", memberId: "6b99c214-c10b-4487-a6c6-b62f94a55222" }, // Kapellukh
       { role: "animation", memberId: "6b99c214-c10b-4487-a6c6-b62f94a55222" }, // Kapellukh
@@ -532,14 +531,14 @@ export const COVERS: readonly Cover[] = [
   },
   {
     id: "3d05c304-6da0-8068-ae80-f70cff0f6ad4",
-    slug: "exist-mob-psycho-100",
+    slug: "exist-mob-psycho-100-ost",
     title: "Exist",
-    source: "Mob Psycho 100",
+    source: "Mob Psycho 100 OST",
     youtubeId: "sqyqmScIrjU",
     originalUrl: "https://www.youtube.com/watch?v=UvnI1Sk5w2w",
     publishedAt: "2026-08-23",
     categories: ["anime"],
-    catImagePath: "/covers/exist-mob-psycho-100.webp",
+    catImagePath: "/covers/exist-mob-psycho-100-ost.webp",
     credits: [
       { role: "translation", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
       { role: "vocals", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
@@ -978,7 +977,7 @@ export const COVERS: readonly Cover[] = [
     youtubeId: "od3q05yUPLA",
     originalUrl: "https://www.youtube.com/watch?v=3sEptl-psU0",
     publishedAt: "2026-04-26",
-    categories: ["vocaloid"],
+    categories: ["vocaloid", "games"],
     catImagePath: "/covers/lower-ones-eyes-project-sekai-ft-nuyuri.webp",
     credits: [
       { role: "translation", memberId: "f7097f6d-3348-4522-a039-f842ac7823c5" }, // finkle
@@ -1073,7 +1072,7 @@ export const COVERS: readonly Cover[] = [
     youtubeId: "22ILdNVXcuQ",
     originalUrl: "https://www.youtube.com/watch?v=IJNR2EpS0jw",
     publishedAt: "2026-04-01",
-    categories: ["games"],
+    categories: ["games", "cartoons"],
     catImagePath: "/covers/dumb-ways-to-die-dumb-ways-to-die-ost.webp",
     credits: [
       { role: "translation", memberId: "4b80859e-f40a-42b6-9323-ebde17e4de1b" }, // NataNao
@@ -1354,8 +1353,6 @@ export const COVERS: readonly Cover[] = [
       { role: "vocals", memberId: "aca3ba47-50bd-4da3-8012-b768f1b2984b" }, // Kori
       { role: "vocals", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
       { role: "vocals", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
-      { role: "backingVocals", memberId: "aca3ba47-50bd-4da3-8012-b768f1b2984b" }, // Kori
-      { role: "backingVocals", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
       { role: "tuning", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
       { role: "timing", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
       { role: "harmonyArrangement", memberId: "aca3ba47-50bd-4da3-8012-b768f1b2984b" }, // Kori
@@ -1479,7 +1476,7 @@ export const COVERS: readonly Cover[] = [
     youtubeId: "9oZFFqfgO7E",
     originalUrl: "https://www.youtube.com/watch?v=DI4b_cm5shI",
     publishedAt: "2025-11-30",
-    categories: ["games"],
+    categories: ["vocaloid", "games"],
     catImagePath: "/covers/inochi-bakkari-nulut-project-sekai.webp",
     credits: [
       { role: "translation", memberId: "f7097f6d-3348-4522-a039-f842ac7823c5" }, // finkle
@@ -1533,7 +1530,7 @@ export const COVERS: readonly Cover[] = [
     youtubeId: "6--epkOnopc",
     originalUrl: "https://www.youtube.com/watch?v=3VTkBuxU4yk",
     publishedAt: "2025-11-16",
-    categories: ["kpop"],
+    categories: ["games", "kpop"],
     catImagePath: "/covers/more-k-da.webp",
     credits: [
       { role: "translation", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
@@ -1613,6 +1610,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "ce6cc03d-40d4-4bf6-bef1-de4754e1f8af" }, // Academicc
       { role: "video", memberId: "4b80859e-f40a-42b6-9323-ebde17e4de1b" }, // NataNao
       { role: "coverArt", memberId: "ed9d1d29-c2bc-4c24-a8b6-de2987b2d967" }, // Embiryne
+      { role: "harmonyArrangement", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
     ],
   },
   {
@@ -1780,7 +1778,7 @@ export const COVERS: readonly Cover[] = [
     youtubeId: "jFP-p-FyiCM",
     originalUrl: "https://www.youtube.com/watch?v=v-GxoMS1U2k",
     publishedAt: "2025-09-14",
-    categories: ["vocaloid"],
+    categories: ["jpop"],
     catImagePath: "/covers/pallet-psyqui-ft-mikanzil.webp",
     credits: [
       { role: "translation", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
@@ -2177,14 +2175,14 @@ export const COVERS: readonly Cover[] = [
   },
   {
     id: "2225c304-6da0-80d3-a18b-dfeedb4baddf",
-    slug: "how-its-done-k-pop-demon-hunters",
+    slug: "how-its-done-k-pop-demon-hunters-ost",
     title: "How It’s Done",
-    source: "K-pop Demon Hunters",
+    source: "K-pop Demon Hunters OST",
     youtubeId: "SbJNz_L7tgg",
     originalUrl: "https://www.youtube.com/watch?v=rkYuufTXkL8",
     publishedAt: "2025-06-29",
-    categories: ["kpop"],
-    catImagePath: "/covers/how-its-done-k-pop-demon-hunters.webp",
+    categories: ["cartoons", "kpop"],
+    catImagePath: "/covers/how-its-done-k-pop-demon-hunters-ost.webp",
     credits: [
       { role: "translation", memberId: "f7097f6d-3348-4522-a039-f842ac7823c5" }, // finkle
       { role: "vocals", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
@@ -2202,18 +2200,17 @@ export const COVERS: readonly Cover[] = [
   },
   {
     id: "21f5c304-6da0-8075-83ed-d0319b8c5ec9",
-    slug: "kaijuu-chi-chikyuu-no-undou-ni-tsuite",
+    slug: "kaijuu-chi-chikyuu-no-undou-ni-tsuite-op",
     title: "Kaijuu",
-    source: "Chi. Chikyuu no Undou ni Tsuite",
+    source: "Chi. Chikyuu no Undou ni Tsuite OP",
     youtubeId: "BQZ6Xm6D-wE",
     originalUrl: "https://www.youtube.com/watch?v=s0x8QjpykK4",
     publishedAt: "2025-06-26",
     categories: ["anime"],
-    catImagePath: "/covers/kaijuu-chi-chikyuu-no-undou-ni-tsuite.webp",
+    catImagePath: "/covers/kaijuu-chi-chikyuu-no-undou-ni-tsuite-op.webp",
     credits: [
       { role: "translation", memberId: "4b80859e-f40a-42b6-9323-ebde17e4de1b" }, // NataNao
       { role: "vocals", memberId: "d3981def-650f-4884-8874-863bb8cb429b" }, // Oli
-      { role: "backingVocals", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
       { role: "tuning", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
       { role: "timing", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
       { role: "mixing", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
@@ -2252,7 +2249,7 @@ export const COVERS: readonly Cover[] = [
     youtubeId: "aNN6oULmxD8",
     originalUrl: "https://www.youtube.com/watch?v=ucbx9we6EHk",
     publishedAt: "2025-06-15",
-    categories: ["vocaloid"],
+    categories: ["jpop"],
     catImagePath: "/covers/onna-no-ko-ni-naritai-mafumafu.webp",
     credits: [
       { role: "translation", memberId: "f7097f6d-3348-4522-a039-f842ac7823c5" }, // finkle
@@ -2263,7 +2260,7 @@ export const COVERS: readonly Cover[] = [
       { role: "mixing", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
       { role: "art", memberId: "f79f8928-1336-468b-b0c1-6e9a8b6df3f0" }, // Nawkuun
       { role: "video", memberId: "ed9d1d29-c2bc-4c24-a8b6-de2987b2d967" }, // Embiryne
-      { role: "coverArt", memberId: "f7097f6d-3348-4522-a039-f842ac7823c5" }, // finkle
+      { role: "coverArt", memberId: "8c8b3e1e-95cf-4a19-8b8a-e94501c0eb0a" }, // finerienn
       { role: "coverArt", memberId: "f79f8928-1336-468b-b0c1-6e9a8b6df3f0" }, // Nawkuun
     ],
   },
@@ -2351,6 +2348,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "d3db5f58-c685-41dc-8df8-d04e13f840aa" }, // ChibaDeer
       { role: "video", memberId: "473e37be-41dc-4f08-ab7c-dc26d0336abf" }, // Bigidun
       { role: "coverArt", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
+      { role: "harmonyArrangement", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
     ],
   },
   {
@@ -2504,7 +2502,7 @@ export const COVERS: readonly Cover[] = [
     catImagePath: "/covers/doki-doki-forever-doki-doki-literature-club.webp",
     credits: [
       { role: "translation", memberId: "0947ee51-1fd2-44ec-9231-35a522ef9b01" }, // Louly
-      { role: "editing", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
+      { role: "translation", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
       { role: "vocals", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
       { role: "vocals", memberId: "4088fc8a-7530-4d1a-9d56-eef85a156d84" }, // SA10
       { role: "vocals", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
@@ -2703,7 +2701,7 @@ export const COVERS: readonly Cover[] = [
     youtubeId: "DYz2LpLGi60",
     originalUrl: "https://www.youtube.com/watch?v=E9FBEzM5SHY",
     publishedAt: "2025-04-13",
-    categories: ["cartoons"],
+    categories: ["anime"],
     catImagePath: "/covers/shaman-king-shaman-king-op.webp",
     credits: [
       { role: "translation", memberId: "4b80859e-f40a-42b6-9323-ebde17e4de1b" }, // NataNao
@@ -2721,14 +2719,14 @@ export const COVERS: readonly Cover[] = [
   },
   {
     id: "1d15c304-6da0-801e-a4aa-c1374cbca93a",
-    slug: "catch-you-catch-me-cardcaptor-sakura-op",
+    slug: "catch-you-catch-me-cardcaptor-sakura-op-1",
     title: "Catch You Catch Me!",
-    source: "Cardcaptor Sakura OP",
+    source: "Cardcaptor Sakura OP 1",
     youtubeId: "t_AkDUWAkwg",
     originalUrl: "https://www.youtube.com/watch?v=6gpcPYDkPdg",
     publishedAt: "2025-04-10",
     categories: ["anime"],
-    catImagePath: "/covers/catch-you-catch-me-cardcaptor-sakura-op.webp",
+    catImagePath: "/covers/catch-you-catch-me-cardcaptor-sakura-op-1.webp",
     credits: [
       { role: "translation", memberId: "4b80859e-f40a-42b6-9323-ebde17e4de1b" }, // NataNao
       { role: "vocals", memberId: "aca3ba47-50bd-4da3-8012-b768f1b2984b" }, // Kori
@@ -3063,7 +3061,6 @@ export const COVERS: readonly Cover[] = [
       { role: "vocals", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
       { role: "vocals", memberId: "76fa7c18-76d4-4455-b555-9a553f603de6" }, // EiviLam
       { role: "vocals", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
-      { role: "backingVocals", memberId: "27067168-e781-4e9d-9be1-818d98a1ea78" }, // Rendallk
       { role: "tuning", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
       { role: "timing", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
       { role: "harmonyArrangement", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
@@ -3141,6 +3138,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "f87c8e13-c056-4399-8474-1b4dc3caee99" }, // bonnbonn3000
       { role: "video", memberId: "ef2ce397-4d0e-4fd7-8780-9c66c36f9e6d" }, // Iruu
       { role: "coverArt", memberId: "ed9d1d29-c2bc-4c24-a8b6-de2987b2d967" }, // Embiryne
+      { role: "backingVocals", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
     ],
   },
   {
@@ -3151,7 +3149,7 @@ export const COVERS: readonly Cover[] = [
     youtubeId: "1xSky8AyvU8",
     originalUrl: "https://youtu.be/jaSJ4t2ITW8",
     publishedAt: "2025-02-04",
-    categories: ["vocaloid"],
+    categories: ["vocaloid", "games"],
     catImagePath: "/covers/bake-no-hana-project-sekai-feat-nakiso.webp",
     credits: [
       { role: "translation", memberId: "f7097f6d-3348-4522-a039-f842ac7823c5" }, // finkle
@@ -3405,7 +3403,7 @@ export const COVERS: readonly Cover[] = [
     title: "Fantastic",
     source: "Arcane 2 OST",
     youtubeId: "g-loKf5gSok",
-    originalUrl: "https://www.youtube.com/watch?v=DGwwPzpSi4E",
+    originalUrl: "https://www.youtube.com/watch?v=t9mpyRzipww",
     publishedAt: "2024-12-29",
     categories: ["cartoons"],
     catImagePath: "/covers/fantastic-arcane-2-ost.webp",
@@ -3439,7 +3437,6 @@ export const COVERS: readonly Cover[] = [
       { role: "backingVocals", memberId: "4b80859e-f40a-42b6-9323-ebde17e4de1b" }, // NataNao
       { role: "tuning", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
       { role: "timing", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
-      { role: "harmonyArrangement", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
       { role: "mixing", memberId: "1e83066d-3949-4096-9f37-1af30c305e07" }, // GaiUli
       { role: "art", memberId: "f79f8928-1336-468b-b0c1-6e9a8b6df3f0" }, // Nawkuun
       { role: "video", memberId: "5c2a7474-75ed-4977-a724-34f43466577c" }, // mooncatcher
@@ -3570,7 +3567,6 @@ export const COVERS: readonly Cover[] = [
       { role: "choir", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
       { role: "tuning", memberId: "aca3ba47-50bd-4da3-8012-b768f1b2984b" }, // Kori
       { role: "timing", memberId: "aca3ba47-50bd-4da3-8012-b768f1b2984b" }, // Kori
-      { role: "harmonyArrangement", memberId: "aca3ba47-50bd-4da3-8012-b768f1b2984b" }, // Kori
       { role: "mixing", memberId: "15a5c304-6da0-8031-9b04-fc27fe352d07" }, // Sora
       { role: "art", memberId: "6b99c214-c10b-4487-a6c6-b62f94a55222" }, // Kapellukh
       { role: "video", memberId: "f7097f6d-3348-4522-a039-f842ac7823c5" }, // finkle
@@ -3703,14 +3699,14 @@ export const COVERS: readonly Cover[] = [
   },
   {
     id: "1415c304-6da0-8020-8247-c4aaf2a43957",
-    slug: "love-like-you-steven-universe",
+    slug: "love-like-you-steven-universe-ed",
     title: "Love Like You",
-    source: "Steven Universe",
+    source: "Steven Universe ED",
     youtubeId: "nRVMh-zUSMM",
     originalUrl: "https://www.youtube.com/watch?v=GDTD24KsdGc",
     publishedAt: "2024-11-17",
     categories: ["cartoons"],
-    catImagePath: "/covers/love-like-you-steven-universe.webp",
+    catImagePath: "/covers/love-like-you-steven-universe-ed.webp",
     credits: [
       { role: "translation", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
       { role: "vocals", memberId: "fc12e864-45c3-440a-b6b4-971cf84e62fd" }, // Korean tea
@@ -3802,8 +3798,6 @@ export const COVERS: readonly Cover[] = [
       { role: "translation", memberId: "76fa7c18-76d4-4455-b555-9a553f603de6" }, // EiviLam
       { role: "vocals", memberId: "d3981def-650f-4884-8874-863bb8cb429b" }, // Oli
       { role: "vocals", memberId: "76fa7c18-76d4-4455-b555-9a553f603de6" }, // EiviLam
-      { role: "choir", memberId: "ef2ce397-4d0e-4fd7-8780-9c66c36f9e6d" }, // Iruu
-      { role: "choir", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
       { role: "mixing", memberId: "d3981def-650f-4884-8874-863bb8cb429b" }, // Oli
       { role: "instrumental", memberId: "d3981def-650f-4884-8874-863bb8cb429b" }, // Oli
       { role: "video", memberId: "ef2ce397-4d0e-4fd7-8780-9c66c36f9e6d" }, // Iruu
@@ -3848,7 +3842,7 @@ export const COVERS: readonly Cover[] = [
     youtubeId: "3VEId8DFa10",
     originalUrl: "https://www.youtube.com/watch?v=xoWxv2yZXLQ",
     publishedAt: "2024-10-27",
-    categories: ["games"],
+    categories: ["games", "kpop"],
     catImagePath: "/covers/villain-k-da.webp",
     credits: [
       { role: "translation", memberId: "6353182e-1bcd-4935-a6ec-cf1cb648a8b3" }, // Hally
@@ -4275,6 +4269,8 @@ export const COVERS: readonly Cover[] = [
       { role: "mixing", memberId: "1e83066d-3949-4096-9f37-1af30c305e07" }, // GaiUli
       { role: "video", memberId: "ef2ce397-4d0e-4fd7-8780-9c66c36f9e6d" }, // Iruu
       { role: "coverArt", memberId: "ed9d1d29-c2bc-4c24-a8b6-de2987b2d967" }, // Embiryne
+      { role: "timing", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
+      { role: "tuning", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
     ],
   },
   {
@@ -4372,14 +4368,14 @@ export const COVERS: readonly Cover[] = [
   },
   {
     id: "d727ea2c-cdd2-472e-a487-75454b490d93",
-    slug: "daten-call-of-the-night",
+    slug: "daten-call-of-the-night-op",
     title: "Daten",
-    source: "Call of the Night",
+    source: "Call of the Night OP",
     youtubeId: "2XfaBjh0UqY",
     originalUrl: "https://www.youtube.com/watch?v=HRL5Cp_mPeo",
     publishedAt: "2024-08-08",
     categories: ["anime"],
-    catImagePath: "/covers/daten-call-of-the-night.webp",
+    catImagePath: "/covers/daten-call-of-the-night-op.webp",
     credits: [
       { role: "translation", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
       { role: "vocals", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
@@ -4705,7 +4701,7 @@ export const COVERS: readonly Cover[] = [
     youtubeId: "qkresL8y8OM",
     originalUrl: "https://www.youtube.com/watch?v=zjsXWkA2DT4",
     publishedAt: "2024-06-09",
-    categories: ["pop"],
+    categories: ["cartoons", "pop"],
     catImagePath: "/covers/im-a-wildfire-avatar-the-last-airbender.webp",
     credits: [
       { role: "translation", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
@@ -4782,7 +4778,6 @@ export const COVERS: readonly Cover[] = [
       { role: "mixing", memberId: "1e83066d-3949-4096-9f37-1af30c305e07" }, // GaiUli
       { role: "art", memberId: "e881515f-702b-4b6a-851d-f9b440851c87" }, // rraattooz
       { role: "video", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
-      { role: "coverArt", memberId: "ed9d1d29-c2bc-4c24-a8b6-de2987b2d967" }, // Embiryne
       { role: "coverArt", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
     ],
   },
@@ -5056,7 +5051,7 @@ export const COVERS: readonly Cover[] = [
     youtubeId: "Zl1WuIS70N8",
     originalUrl: "https://youtu.be/i2tFqnnWgdg",
     publishedAt: "2024-03-31",
-    categories: ["jpop"],
+    categories: ["vocaloid"],
     catImagePath: "/covers/check-check-check-one-two-kurage-p.webp",
     credits: [
       { role: "translation", memberId: "f7097f6d-3348-4522-a039-f842ac7823c5" }, // finkle
@@ -5116,6 +5111,8 @@ export const COVERS: readonly Cover[] = [
       { role: "mixing", memberId: "1e83066d-3949-4096-9f37-1af30c305e07" }, // GaiUli
       { role: "art", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
       { role: "video", memberId: "f7097f6d-3348-4522-a039-f842ac7823c5" }, // finkle
+      { role: "coverArt", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
+      { role: "coverArt", memberId: "ed9d1d29-c2bc-4c24-a8b6-de2987b2d967" }, // Embiryne
     ],
   },
   {
@@ -5191,7 +5188,6 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
       { role: "video", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
       { role: "coverArt", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
-      { role: "coverArt", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
     ],
   },
   {
@@ -5235,7 +5231,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "f79f8928-1336-468b-b0c1-6e9a8b6df3f0" }, // Nawkuun
       { role: "video", memberId: "8c8b3e1e-95cf-4a19-8b8a-e94501c0eb0a" }, // finerienn
       { role: "coverArt", memberId: "062f18e6-31e3-40b2-a396-71859ce9be97" }, // KsenaKot
-      { role: "coverArt", memberId: "ed9d1d29-c2bc-4c24-a8b6-de2987b2d967" }, // Embiryne
+      { role: "coverArt", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
     ],
   },
   {
@@ -5258,18 +5254,19 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "f79f8928-1336-468b-b0c1-6e9a8b6df3f0" }, // Nawkuun
       { role: "video", memberId: "ce384cca-25ba-4183-b7a9-f3172d80afd1" }, // Helga Victim
       { role: "coverArt", memberId: "ed9d1d29-c2bc-4c24-a8b6-de2987b2d967" }, // Embiryne
+      { role: "coverArt", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
     ],
   },
   {
     id: "7ed8b988-037a-487d-808e-2fdebe1a54d4",
-    slug: "hydra-overlord",
+    slug: "hydra-overlord-ed",
     title: "HYDRA",
-    source: "Overlord",
+    source: "Overlord ED",
     youtubeId: "EqdJVF_rx-o",
     originalUrl: "https://www.youtube.com/watch?v=Cc-Ecr6Yh2Y",
     publishedAt: "2024-02-22",
     categories: ["anime"],
-    catImagePath: "/covers/hydra-overlord.webp",
+    catImagePath: "/covers/hydra-overlord-ed.webp",
     credits: [
       { role: "translation", memberId: "c8d1323a-e96a-404b-8997-a4f9c9d915e4" }, // Riterum
       { role: "editing", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
@@ -5325,7 +5322,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "7ac4cf4e-e518-4302-95d6-9cb01929fe34" }, // AmaDeusAmantius
       { role: "video", memberId: "f7097f6d-3348-4522-a039-f842ac7823c5" }, // finkle
       { role: "coverArt", memberId: "ed9d1d29-c2bc-4c24-a8b6-de2987b2d967" }, // Embiryne
-      { role: "coverArt", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
+      { role: "coverArt", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
     ],
   },
   {
@@ -5415,7 +5412,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "2ac36c10-3afa-4563-9fbf-4395da6ffb12" }, // pechenig
       { role: "video", memberId: "f7097f6d-3348-4522-a039-f842ac7823c5" }, // finkle
       { role: "coverArt", memberId: "ed9d1d29-c2bc-4c24-a8b6-de2987b2d967" }, // Embiryne
-      { role: "coverArt", memberId: "062f18e6-31e3-40b2-a396-71859ce9be97" }, // KsenaKot
+      { role: "coverArt", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
     ],
   },
   {
@@ -5467,14 +5464,14 @@ export const COVERS: readonly Cover[] = [
   },
   {
     id: "70b6eb3a-5daa-42ac-9623-102353c2b3c3",
-    slug: "resonance-soul-eater",
+    slug: "resonance-soul-eater-op",
     title: "Resonance",
-    source: "Soul Eater",
+    source: "Soul Eater OP",
     youtubeId: "MwDeNSZZPpA",
     originalUrl: "https://www.youtube.com/watch?v=zzJ8U8OtEsE",
     publishedAt: "2024-01-21",
     categories: ["anime"],
-    catImagePath: "/covers/resonance-soul-eater.webp",
+    catImagePath: "/covers/resonance-soul-eater-op.webp",
     credits: [
       { role: "translation", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
       { role: "vocals", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
@@ -5565,7 +5562,7 @@ export const COVERS: readonly Cover[] = [
     youtubeId: "N71Gut9wmVA",
     originalUrl: "https://www.youtube.com/watch?v=eLIUBridZsw",
     publishedAt: "2023-12-24",
-    categories: ["vocaloid"],
+    categories: ["vocaloid", "games"],
     catImagePath: "/covers/nijiiro-stories-project-sekai-ft-oster-project.webp",
     credits: [
       { role: "translation", memberId: "f7097f6d-3348-4522-a039-f842ac7823c5" }, // finkle
@@ -5601,6 +5598,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "92c8362c-0479-4b01-82c1-ee442b05be82" }, // Phantom65
       { role: "video", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
       { role: "coverArt", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
+      { role: "coverArt", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
     ],
   },
   {
@@ -5644,6 +5642,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
       { role: "video", memberId: "f7097f6d-3348-4522-a039-f842ac7823c5" }, // finkle
       { role: "coverArt", memberId: "062f18e6-31e3-40b2-a396-71859ce9be97" }, // KsenaKot
+      { role: "coverArt", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
     ],
   },
   {
@@ -5676,7 +5675,7 @@ export const COVERS: readonly Cover[] = [
     youtubeId: "SY8Uc9kptEY",
     originalUrl: "https://www.youtube.com/watch?v=MDErQ1KTzaI",
     publishedAt: "2023-11-19",
-    categories: ["games"],
+    categories: ["games", "kpop"],
     catImagePath: "/covers/paranoia-heartsteel.webp",
     credits: [
       { role: "translation", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
@@ -5694,7 +5693,6 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
       { role: "video", memberId: "f7097f6d-3348-4522-a039-f842ac7823c5" }, // finkle
       { role: "coverArt", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
-      { role: "coverArt", memberId: "062f18e6-31e3-40b2-a396-71859ce9be97" }, // KsenaKot
     ],
   },
   {
@@ -5746,7 +5744,6 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
       { role: "video", memberId: "2ac36c10-3afa-4563-9fbf-4395da6ffb12" }, // pechenig
       { role: "coverArt", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
-      { role: "coverArt", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
     ],
   },
   {
@@ -5772,6 +5769,7 @@ export const COVERS: readonly Cover[] = [
       { role: "video", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
       { role: "coverArt", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
       { role: "coverArt", memberId: "8c8b3e1e-95cf-4a19-8b8a-e94501c0eb0a" }, // finerienn
+      { role: "animation", memberId: "5c2a7474-75ed-4977-a724-34f43466577c" }, // mooncatcher
     ],
   },
   {
@@ -5798,10 +5796,12 @@ export const COVERS: readonly Cover[] = [
       { role: "tuning", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
       { role: "tuning", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
       { role: "tuning", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
+      { role: "tuning", memberId: "76fa7c18-76d4-4455-b555-9a553f603de6" }, // EiviLam
       { role: "tuning", memberId: "a1198a90-1f37-4530-b624-2077b1d6dc83" }, // LiRen
       { role: "timing", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
       { role: "timing", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
       { role: "timing", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
+      { role: "timing", memberId: "76fa7c18-76d4-4455-b555-9a553f603de6" }, // EiviLam
       { role: "timing", memberId: "a1198a90-1f37-4530-b624-2077b1d6dc83" }, // LiRen
       { role: "harmonyArrangement", memberId: "76fa7c18-76d4-4455-b555-9a553f603de6" }, // EiviLam
       { role: "mixing", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
@@ -5846,7 +5846,7 @@ export const COVERS: readonly Cover[] = [
     youtubeId: "KjDyD_2j7Ng",
     originalUrl: "https://www.youtube.com/watch?v=1DcgczDzQPk",
     publishedAt: "2023-10-31",
-    categories: ["vocaloid"],
+    categories: ["vocaloid", "games"],
     catImagePath: "/covers/happy-halloween-junky-project-sekai-version.webp",
     credits: [
       { role: "translation", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
@@ -5883,6 +5883,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "4e76678f-6bcd-44c2-81c5-f7d50e878d9b" }, // levzuk
       { role: "video", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
       { role: "coverArt", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
+      { role: "coverArt", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
     ],
   },
   {
@@ -5929,9 +5930,7 @@ export const COVERS: readonly Cover[] = [
       { role: "mixing", memberId: "27067168-e781-4e9d-9be1-818d98a1ea78" }, // Rendallk
       { role: "art", memberId: "f79f8928-1336-468b-b0c1-6e9a8b6df3f0" }, // Nawkuun
       { role: "video", memberId: "f7097f6d-3348-4522-a039-f842ac7823c5" }, // finkle
-      { role: "video", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
       { role: "coverArt", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
-      { role: "coverArt", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
     ],
   },
   {
@@ -5952,7 +5951,6 @@ export const COVERS: readonly Cover[] = [
       { role: "mixing", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
       { role: "instrumental", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
       { role: "art", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
-      { role: "video", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
       { role: "coverArt", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
       { role: "coverArt", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
     ],
@@ -6022,6 +6020,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "062f18e6-31e3-40b2-a396-71859ce9be97" }, // KsenaKot
       { role: "video", memberId: "ce384cca-25ba-4183-b7a9-f3172d80afd1" }, // Helga Victim
       { role: "coverArt", memberId: "062f18e6-31e3-40b2-a396-71859ce9be97" }, // KsenaKot
+      { role: "coverArt", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
     ],
   },
   {
@@ -6212,7 +6211,6 @@ export const COVERS: readonly Cover[] = [
       { role: "vocals", memberId: "c8d1323a-e96a-404b-8997-a4f9c9d915e4" }, // Riterum
       { role: "tuning", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
       { role: "timing", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
-      { role: "harmonyArrangement", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
       { role: "mixing", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
       { role: "art", memberId: "83fca6d0-9602-4ea3-80b4-607147842772" }, // V
       { role: "video", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
@@ -6282,6 +6280,7 @@ export const COVERS: readonly Cover[] = [
       { role: "animation", memberId: "2ac36c10-3afa-4563-9fbf-4395da6ffb12" }, // pechenig
       { role: "video", memberId: "2ac36c10-3afa-4563-9fbf-4395da6ffb12" }, // pechenig
       { role: "coverArt", memberId: "062f18e6-31e3-40b2-a396-71859ce9be97" }, // KsenaKot
+      { role: "coverArt", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
     ],
   },
   {
@@ -6327,6 +6326,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "f79f8928-1336-468b-b0c1-6e9a8b6df3f0" }, // Nawkuun
       { role: "video", memberId: "340e5670-3788-417b-b5d6-f8c796464f97" }, // Redgliph
       { role: "coverArt", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
+      { role: "coverArt", memberId: "1916598b-7774-4c0c-a4a4-b2ce4e362ed4" }, // AriannaFray
     ],
   },
   {
@@ -6337,7 +6337,7 @@ export const COVERS: readonly Cover[] = [
     youtubeId: "kcqwp8EPsuo",
     originalUrl: "https://www.youtube.com/watch?v=zTUuhjo6aQE",
     publishedAt: "2023-08-13",
-    categories: ["cartoons", "rwby"],
+    categories: ["rwby"],
     catImagePath: "/covers/home-rwby-volume-4-ost.webp",
     credits: [
       { role: "translation", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
@@ -6349,30 +6349,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "062f18e6-31e3-40b2-a396-71859ce9be97" }, // KsenaKot
       { role: "video", memberId: "ce384cca-25ba-4183-b7a9-f3172d80afd1" }, // Helga Victim
       { role: "coverArt", memberId: "062f18e6-31e3-40b2-a396-71859ce9be97" }, // KsenaKot
-    ],
-  },
-  {
-    id: "c3518de8-84aa-483c-81ae-3095f7d05df6",
-    slug: "kill-this-love-blackpink",
-    title: "Kill This Love",
-    source: "BLACKPINK",
-    youtubeId: "dbvtUm2YY-0",
-    originalUrl: "https://www.youtube.com/watch?v=2S24-y0Ij3Y",
-    publishedAt: "2023-08-10",
-    categories: ["kpop"],
-    catImagePath: "/covers/kill-this-love-blackpink.webp",
-    credits: [
-      { role: "translation", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
-      { role: "vocals", memberId: "76fa7c18-76d4-4455-b555-9a553f603de6" }, // EiviLam
-      { role: "vocals", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
-      { role: "choir", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
-      { role: "choir", memberId: "ce384cca-25ba-4183-b7a9-f3172d80afd1" }, // Helga Victim
-      { role: "tuning", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
-      { role: "timing", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
-      { role: "mixing", memberId: "27067168-e781-4e9d-9be1-818d98a1ea78" }, // Rendallk
-      { role: "art", memberId: "2ac36c10-3afa-4563-9fbf-4395da6ffb12" }, // pechenig
-      { role: "video", memberId: "2ac36c10-3afa-4563-9fbf-4395da6ffb12" }, // pechenig
-      { role: "coverArt", memberId: "8c8b3e1e-95cf-4a19-8b8a-e94501c0eb0a" }, // finerienn
+      { role: "coverArt", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
     ],
   },
   {
@@ -6401,6 +6378,30 @@ export const COVERS: readonly Cover[] = [
       { role: "mixing", memberId: "d3981def-650f-4884-8874-863bb8cb429b" }, // Oli
       { role: "art", memberId: "8c8b3e1e-95cf-4a19-8b8a-e94501c0eb0a" }, // finerienn
       { role: "video", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
+      { role: "coverArt", memberId: "8c8b3e1e-95cf-4a19-8b8a-e94501c0eb0a" }, // finerienn
+    ],
+  },
+  {
+    id: "c3518de8-84aa-483c-81ae-3095f7d05df6",
+    slug: "kill-this-love-blackpink",
+    title: "Kill This Love",
+    source: "BLACKPINK",
+    youtubeId: "dbvtUm2YY-0",
+    originalUrl: "https://www.youtube.com/watch?v=2S24-y0Ij3Y",
+    publishedAt: "2023-08-06",
+    categories: ["kpop"],
+    catImagePath: "/covers/kill-this-love-blackpink.webp",
+    credits: [
+      { role: "translation", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
+      { role: "vocals", memberId: "76fa7c18-76d4-4455-b555-9a553f603de6" }, // EiviLam
+      { role: "vocals", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
+      { role: "choir", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
+      { role: "choir", memberId: "ce384cca-25ba-4183-b7a9-f3172d80afd1" }, // Helga Victim
+      { role: "tuning", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
+      { role: "timing", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
+      { role: "mixing", memberId: "27067168-e781-4e9d-9be1-818d98a1ea78" }, // Rendallk
+      { role: "art", memberId: "2ac36c10-3afa-4563-9fbf-4395da6ffb12" }, // pechenig
+      { role: "video", memberId: "2ac36c10-3afa-4563-9fbf-4395da6ffb12" }, // pechenig
       { role: "coverArt", memberId: "8c8b3e1e-95cf-4a19-8b8a-e94501c0eb0a" }, // finerienn
     ],
   },
@@ -6444,7 +6445,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "a4f6e5f4-4fdc-48e3-a72f-a542a73574dc" }, // Sugarich
       { role: "video", memberId: "340e5670-3788-417b-b5d6-f8c796464f97" }, // Redgliph
       { role: "coverArt", memberId: "062f18e6-31e3-40b2-a396-71859ce9be97" }, // KsenaKot
-      { role: "coverArt", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
+      { role: "coverArt", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
     ],
   },
   {
@@ -6489,6 +6490,7 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "435520c2-8210-416b-a2a7-e8402d0556a3" }, // art_golubyatina
       { role: "video", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
       { role: "coverArt", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
+      { role: "coverArt", memberId: "ed9d1d29-c2bc-4c24-a8b6-de2987b2d967" }, // Embiryne
     ],
   },
   {
@@ -6525,14 +6527,14 @@ export const COVERS: readonly Cover[] = [
   },
   {
     id: "7c4a9e56-d022-4ce2-9355-4abc52adb612",
-    slug: "hikariare-haikyuu-season-3",
+    slug: "hikariare-haikyuu-season-3-op",
     title: "Hikariare",
-    source: "Haikyuu!! Season 3",
+    source: "Haikyuu!! Season 3 OP",
     youtubeId: "M-58Obmuyic",
     originalUrl: "https://www.youtube.com/watch?v=9lYppQg7tKc",
     publishedAt: "2023-07-09",
     categories: ["anime"],
-    catImagePath: "/covers/hikariare-haikyuu-season-3.webp",
+    catImagePath: "/covers/hikariare-haikyuu-season-3-op.webp",
     credits: [
       { role: "translation", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
       { role: "vocals", memberId: "c0cddef3-97a0-4eec-8803-871ebe6fea36" }, // Музиkа
@@ -6572,14 +6574,14 @@ export const COVERS: readonly Cover[] = [
   },
   {
     id: "fe0c0067-ca44-4e2f-bb76-8eef962c206a",
-    slug: "lost-in-paradise-jujutsu-kaisen",
+    slug: "lost-in-paradise-jujutsu-kaisen-ed",
     title: "LOST IN PARADISE",
-    source: "Jujutsu Kaisen",
+    source: "Jujutsu Kaisen ED",
     youtubeId: "Fu63vIhpBIk",
     originalUrl: "https://www.youtube.com/watch?v=AWEm4tA2hMc",
     publishedAt: "2023-06-25",
     categories: ["anime"],
-    catImagePath: "/covers/lost-in-paradise-jujutsu-kaisen.webp",
+    catImagePath: "/covers/lost-in-paradise-jujutsu-kaisen-ed.webp",
     credits: [
       { role: "translation", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
       { role: "vocals", memberId: "d3981def-650f-4884-8874-863bb8cb429b" }, // Oli
@@ -6637,6 +6639,7 @@ export const COVERS: readonly Cover[] = [
       { role: "choir", memberId: "1e83066d-3949-4096-9f37-1af30c305e07" }, // GaiUli
       { role: "choir", memberId: "062f18e6-31e3-40b2-a396-71859ce9be97" }, // KsenaKot
       { role: "tuning", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
+      { role: "tuning", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
       { role: "timing", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
       { role: "timing", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
       { role: "mixing", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
@@ -6690,14 +6693,14 @@ export const COVERS: readonly Cover[] = [
   },
   {
     id: "0c21eed4-0f3f-468b-bc54-b3f93d0648fb",
-    slug: "idol-oshi-no-ko",
+    slug: "idol-oshi-no-ko-op",
     title: "Idol",
-    source: "Oshi No Ko",
+    source: "Oshi No Ko OP",
     youtubeId: "3L6RDYFXURA",
     originalUrl: "https://www.youtube.com/watch?v=ZRtdQ81jPUQ",
     publishedAt: "2023-05-28",
     categories: ["anime"],
-    catImagePath: "/covers/idol-oshi-no-ko.webp",
+    catImagePath: "/covers/idol-oshi-no-ko-op.webp",
     credits: [
       { role: "translation", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
       { role: "literalTranslation", memberId: "37e68954-5b73-4738-aed8-ad7019183eff" }, // Mashiro
@@ -6821,7 +6824,8 @@ export const COVERS: readonly Cover[] = [
       { role: "mixing", memberId: "d3981def-650f-4884-8874-863bb8cb429b" }, // Oli
       { role: "art", memberId: "cb0e700c-1546-417e-9ae2-206e1d557c7c" }, // VixurOzen
       { role: "video", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
-      { role: "coverArt", memberId: "940239a9-d00d-4d24-a46b-d55111a10a4d" }, // EL
+      { role: "coverArt", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
+      { role: "coverArt", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
     ],
   },
   {
@@ -6878,7 +6882,7 @@ export const COVERS: readonly Cover[] = [
     youtubeId: "CCB_j_meXEk",
     originalUrl: "https://www.youtube.com/watch?v=1XuSwJYEbGY",
     publishedAt: "2023-04-02",
-    categories: ["cartoons", "rwby"],
+    categories: ["rwby"],
     catImagePath: "/covers/red-like-roses-rwby-red-trailer.webp",
     credits: [
       { role: "translation", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
@@ -7012,7 +7016,7 @@ export const COVERS: readonly Cover[] = [
   {
     id: "f341a728-96ce-477d-a604-d30a3985838e",
     slug: "shinzou-wo-sasageyo-attack-on-titan-op3",
-    title: "Shinzou wo Sasageyo",
+    title: "Shinzou wo Sasageyo!",
     source: "Attack on Titan OP3",
     youtubeId: "UAHW9aVIuV4",
     originalUrl: "https://www.youtube.com/watch?v=8QPyFlJNmus",
@@ -7027,8 +7031,9 @@ export const COVERS: readonly Cover[] = [
       { role: "choir", memberId: "c8d1323a-e96a-404b-8997-a4f9c9d915e4" }, // Riterum
       { role: "choir", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
       { role: "tuning", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
-      { role: "tuning", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
       { role: "tuning", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
+      { role: "tuning", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
+      { role: "tuning", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
       { role: "timing", memberId: "148211ae-f94e-4f6d-a092-5d5fb4c1cfc3" }, // SeriousDamir
       { role: "timing", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
       { role: "timing", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
@@ -7037,7 +7042,6 @@ export const COVERS: readonly Cover[] = [
       { role: "art", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
       { role: "video", memberId: "39fe0f0d-12a8-4e58-876e-c96bb27673c5" }, // sovenya
       { role: "coverArt", memberId: "a2d8541f-c46b-48d5-9e1a-dfef8f889d73" }, // Tako
-      { role: "coverArt", memberId: "c9e17773-74c0-4dc8-9ecb-2e690d615d93" }, // JayNay
     ],
   },
   {
@@ -7048,7 +7052,7 @@ export const COVERS: readonly Cover[] = [
     youtubeId: "wCH7ZJGIdEc",
     originalUrl: "https://www.youtube.com/watch?v=ditCm3Go8TQ",
     publishedAt: "2023-02-05",
-    categories: ["cartoons", "rwby"],
+    categories: ["rwby"],
     catImagePath: "/covers/mirror-mirror-rwby-white-trailer.webp",
     credits: [
       { role: "translation", memberId: "35f6328a-f5f2-4ce6-915d-59dbc6287847" }, // Nesi
