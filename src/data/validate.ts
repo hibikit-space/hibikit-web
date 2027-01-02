@@ -54,6 +54,8 @@ export function validateData(
     errors.push(`Кілька учасників зі slug "${slug}"`);
   }
 
+  const membersById = new Map(members.map((m) => [m.id, m]));
+
   for (const member of members) {
     const where = `Учасник "${member.slug}"`;
     if (!UUID.test(member.id)) errors.push(`${where}: id не схожий на UUID: ${member.id}`);
@@ -63,6 +65,16 @@ export function validateData(
     else if (member.name !== member.name.trim()) errors.push(`${where}: пробіли на краях імені`);
     if (member.iconPath !== undefined && !fileExists(member.iconPath)) {
       errors.push(`${where}: немає файлу іконки ${member.iconPath}`);
+    }
+    if (member.personaOf !== undefined) {
+      const main = membersById.get(member.personaOf);
+      if (main === undefined) {
+        errors.push(`${where}: персона неіснуючого учасника ${member.personaOf}`);
+      } else if (main.personaOf !== undefined) {
+        // Ланцюжків не буває: усі персони людини вказують на один основний запис.
+        // Сюди ж потрапляє учасник, що вказує сам на себе.
+        errors.push(`${where}: "${main.slug}" — не основний запис, а теж персона`);
+      }
     }
     if (member.birthday !== undefined) {
       const { day, month } = member.birthday;

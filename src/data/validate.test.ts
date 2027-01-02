@@ -122,6 +122,45 @@ describe("validateData", () => {
       ]);
     });
 
+    it("пропускає персону, що вказує на основний запис", () => {
+      expect(validate([exampleCover], [memberA, { ...memberB, personaOf: memberA.id }])).toEqual([]);
+    });
+
+    it("не пропускає персону неіснуючого учасника", () => {
+      const lost: Member = { ...memberB, personaOf: "99999999-9999-4999-8999-999999999999" };
+      expect(validate([exampleCover], [memberA, lost])).toEqual([
+        expect.stringContaining("персона неіснуючого учасника 99999999"),
+      ]);
+    });
+
+    it("не пропускає персону самого себе", () => {
+      expect(validate([exampleCover], [memberA, { ...memberB, personaOf: memberB.id }])).toEqual([
+        expect.stringContaining("не основний запис"),
+      ]);
+    });
+
+    it("не пропускає двох персон, що вказують одна на одну", () => {
+      const first: Member = { ...memberA, personaOf: memberB.id };
+      const second: Member = { ...memberB, personaOf: memberA.id };
+      expect(validate([exampleCover], [first, second])).toEqual([
+        expect.stringContaining('"member-b" — не основний запис'),
+        expect.stringContaining('"member-a" — не основний запис'),
+      ]);
+    });
+
+    it("не пропускає персону персони", () => {
+      const memberC: Member = {
+        id: "55555555-5555-4555-8555-555555555555",
+        slug: "member-c",
+        name: "Учасник В",
+        status: "active",
+        personaOf: memberB.id,
+      };
+      expect(
+        validate([exampleCover], [memberA, { ...memberB, personaOf: memberA.id }, memberC]),
+      ).toEqual([expect.stringContaining('Учасник "member-c": "member-b" — не основний запис')]);
+    });
+
     it("не пропускає двох учасників з однаковим id", () => {
       const clone = { ...memberB, id: memberA.id };
       expect(validate(undefined, [memberA, clone])).toContainEqual(
